@@ -5317,6 +5317,8 @@ if (visibleActive) {
         }
         js << "  ],\n";
 
+        const std::string creditCardJson = JournalPaths::QueryCreditCardSummaryJson();
+
         js << "  \"chronicle\": [\n";
         for (size_t i = 0; i < chronicleCopy.size(); ++i) {
             const auto& ce = chronicleCopy[i];
@@ -5328,7 +5330,12 @@ if (visibleActive) {
             if (i + 1 < chronicleCopy.size()) js << ",";
             js << "\n";
         }
-        js << "  ]\n";
+        if (!creditCardJson.empty()) {
+            js << "  ],\n";
+            js << "  \"creditCard\": " << creditCardJson << "\n";
+        } else {
+            js << "  ]\n";
+        }
         js << "}\n";
 
         res.ok = true;
