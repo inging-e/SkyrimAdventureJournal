@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+    <moduleName>Skyrim Adventure Journal v1.1</moduleName>
+    <requiredInstallFiles>
+        <folder source="00_Core" destination="" priority="0" />
+    </requiredInstallFiles>
+    <installSteps order="Explicit">
+        <installStep name="Language Selection / 언어 선택">
+            <optionalFileGroups order="Explicit">
+                <group name="Language / 언어" type="SelectExactlyOne">
+                    <plugins order="Explicit">
+                        <plugin name="English">
+                            <description>Install English language pack (locale.js, Strings.ini, English config).&#10;&#10;Translators can edit Data\PrismaUI\views\SkyrimAdventureJournal\locale.js and Data\SKSE\Plugins\SkyrimAdventureJournal_Strings.ini to create custom language packs.</description>
+                            <files>
+                                <folder source="01_EN" destination="" priority="1" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Optional" />
+                            </typeDescriptor>
+                        </plugin>
+                        <plugin name="한국어 (Korean)">
+                            <description>스카이림 모험 일기장 한국어팩을 설치합니다 (locale.js, Strings.ini, 한글 설정 파일).&#10;&#10;기존 한국어판 세이브(.skse) 및 바탕화면 출력 폴더와 100% 호환됩니다.</description>
+                            <files>
+                                <folder source="02_KR" destination="" priority="1" />
+                            </files>
+                            <typeDescriptor>
+                                <type name="Optional" />
+                            </typeDescriptor>
+                        </plugin>
+                    </plugins>
+                </group>
+            </optionalFileGroups>
+        </installStep>
+    </installSteps>
+</config>
