@@ -1901,6 +1901,376 @@
     color: var(--ink-main);
     line-height: 1.4;
   }
+
+  /* ================= Credit Card Tab (Read-Only Parchment UI) ================= */
+  .tab-btn.active .tab-count.cc-tier-pill {
+    background: #7c2424;
+    color: #fae8cf;
+  }
+  .badge-daedric {
+    background: linear-gradient(135deg, #5e1a1a 0%, #8b2626 100%);
+    color: #fae3b8;
+    border: 1px solid #b99352;
+  }
+  .cc-header-badges {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .cc-alert-banner {
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin-bottom: 7px;
+    font-family: var(--font-sans);
+    font-size: 10.4px;
+    font-weight: 700;
+    line-height: 1.35;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .cc-alert-banner.crimson {
+    background: rgba(156, 36, 36, 0.13);
+    border: 1px solid rgba(156, 36, 36, 0.48);
+    border-left: 4px solid #8b2626;
+    color: #6d1818;
+  }
+  .cc-alert-banner.amber {
+    background: rgba(185, 134, 42, 0.16);
+    border: 1px solid rgba(176, 128, 46, 0.52);
+    border-left: 4px solid #a8741a;
+    color: #5c3a06;
+  }
+  .cc-usage-box {
+    background: rgba(246, 237, 219, 0.88);
+    border: 1px solid rgba(168, 134, 88, 0.48);
+    border-radius: 7px;
+    padding: 7px 11px;
+    margin-bottom: 7px;
+    flex-shrink: 0;
+  }
+  .cc-usage-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-family: var(--font-sans);
+  }
+  .cc-usage-label { font-size: 10.2px; font-weight: 700; color: var(--ink-sub); }
+  .cc-usage-nums { font-size: 10.6px; font-weight: 700; color: var(--ink-main); }
+  .cc-usage-nums .pct { color: var(--accent-crimson); margin-left: 4px; }
+  .cc-track {
+    width: 100%;
+    height: 6.5px;
+    background: rgba(90, 68, 42, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .cc-fill-gold {
+    height: 100%;
+    background: linear-gradient(90deg, #b88b3b 0%, #8b2626 100%);
+    border-radius: 4px;
+  }
+  .cc-fill-brass {
+    height: 100%;
+    background: linear-gradient(90deg, #c79a42 0%, #9b6a16 100%);
+    border-radius: 4px;
+  }
+  .cc-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6.5px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .cc-kpi-card {
+    background: rgba(252, 246, 233, 0.88);
+    border: 1px solid rgba(154, 124, 82, 0.44);
+    border-radius: 6px;
+    padding: 6.5px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    min-width: 0;
+  }
+  .cc-kpi-label { font-family: var(--font-sans); font-size: 9.6px; font-weight: 700; color: var(--ink-muted); }
+  .cc-kpi-val {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink-main);
+    line-height: 1.22;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cc-kpi-val.gold { color: #8c5a08; }
+  .cc-kpi-val.crimson { color: var(--accent-crimson); }
+  .cc-kpi-val.muted { color: var(--ink-muted); }
+  .cc-kpi-sub {
+    font-family: var(--font-sans);
+    font-size: 9.4px;
+    color: var(--ink-sub);
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cc-panel {
+    background: rgba(252, 247, 236, 0.84);
+    border: 1px solid rgba(154, 124, 82, 0.44);
+    border-radius: 7px;
+    padding: 9px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .cc-panel.grow { flex: 1; min-height: 0; }
+  .cc-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 4.5px;
+    border-bottom: 1px dashed rgba(126, 100, 68, 0.35);
+    flex-shrink: 0;
+  }
+  .cc-panel-title { font-family: var(--font-sans); font-size: 11px; font-weight: 700; color: var(--ink-sub); }
+  .cc-panel-sub { font-family: var(--font-sans); font-size: 9.6px; color: var(--ink-muted); font-weight: 600; }
+  .cc-toggle-group {
+    display: inline-flex;
+    border: 1px solid rgba(154, 124, 82, 0.55);
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .cc-toggle-btn {
+    background: rgba(242, 231, 210, 0.85);
+    color: var(--ink-sub);
+    border: none;
+    padding: 2.5px 8px;
+    font-family: var(--font-sans);
+    font-size: 9.6px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .cc-toggle-btn:hover { background: #ead7b1; color: var(--ink-main); }
+  .cc-toggle-btn.active { background: #3b2a1d; color: #f8ecd5; }
+  .cc-top-spend-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 3.5px 8px;
+    border-radius: 5px;
+    background: rgba(232, 207, 160, 0.45);
+    border: 1px solid rgba(185, 147, 82, 0.55);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    color: #5b3b09;
+    flex-shrink: 0;
+  }
+  .cc-table-wrap { flex: 1; min-height: 0; overflow-y: auto; }
+  .cc-ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-sans);
+    font-size: 10.6px;
+  }
+  .cc-ledger-table th {
+    text-align: left;
+    padding: 4.5px 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    background: #e7d8bc;
+    border-bottom: 1px solid rgba(138, 108, 70, 0.42);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  .cc-ledger-table td {
+    padding: 4.5px 7px;
+    color: var(--ink-main);
+    border-bottom: 1px dotted rgba(138, 108, 70, 0.32);
+  }
+  .cc-ledger-table tfoot td {
+    position: sticky;
+    bottom: 0;
+    background: #ecdec2;
+    border-top: 1.5px solid rgba(138, 108, 70, 0.55);
+    border-bottom: none;
+    font-weight: 700;
+    color: var(--ink-main);
+    padding: 5px 7px;
+  }
+  .cc-ledger-table th.num,
+  .cc-ledger-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cc-ledger-table td.hold-col { font-weight: 700; }
+  .cc-ledger-table td.tot-col { font-weight: 700; color: var(--accent-crimson); }
+  .cc-empty-state {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    color: var(--ink-muted);
+    font-family: var(--font-serif);
+    font-size: 12.2px;
+    line-height: 1.5;
+    white-space: pre-line;
+    background: rgba(238, 226, 202, 0.48);
+    border: 1px dashed rgba(154, 124, 82, 0.48);
+    border-radius: 6px;
+  }
+  .cc-right-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8.5px;
+    flex: 1;
+    min-height: 0;
+  }
+  .cc-kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6.5px; }
+  .cc-kv-box {
+    background: rgba(239, 227, 202, 0.62);
+    border: 1px solid rgba(168, 134, 88, 0.36);
+    border-radius: 5px;
+    padding: 5.5px 8.5px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5px;
+    min-width: 0;
+  }
+  .cc-kv-label { font-family: var(--font-sans); font-size: 9.4px; font-weight: 700; color: var(--ink-muted); }
+  .cc-kv-val {
+    font-family: var(--font-sans);
+    font-size: 12.2px;
+    font-weight: 700;
+    color: var(--ink-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cc-kv-val.gold { color: #8c5a08; }
+  .cc-preserve-note {
+    font-family: var(--font-sans);
+    font-size: 9.8px;
+    color: #6b4914;
+    background: rgba(213, 180, 118, 0.24);
+    border: 1px dashed rgba(176, 136, 64, 0.62);
+    border-radius: 5px;
+    padding: 5px 8px;
+    line-height: 1.38;
+  }
+  .cc-legend-hint {
+    font-family: var(--font-serif);
+    font-size: 11.4px;
+    font-style: italic;
+    color: #6b4410;
+    background: rgba(235, 211, 156, 0.38);
+    border: 1px dashed rgba(185, 140, 48, 0.65);
+    border-radius: 5px;
+    padding: 5.5px 8.5px;
+    line-height: 1.42;
+  }
+  .cc-priv-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .cc-priv-item {
+    display: flex;
+    align-items: center;
+    gap: 6.5px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-family: var(--font-sans);
+    font-size: 10.3px;
+    line-height: 1.32;
+    border: 1px solid rgba(140, 126, 108, 0.35);
+    background: rgba(216, 209, 198, 0.48);
+    color: #7b7268;
+  }
+  .cc-priv-item.active {
+    background: rgba(212, 230, 208, 0.68);
+    border-color: rgba(114, 156, 110, 0.58);
+    border-left: 3.5px solid #3c7038;
+    color: #1f421d;
+    font-weight: 600;
+  }
+  .cc-priv-item.hidden-perk {
+    background: rgba(246, 229, 186, 0.8);
+    border-color: rgba(185, 140, 48, 0.65);
+    border-left: 3.5px solid #a87412;
+    color: #543404;
+    font-weight: 700;
+  }
+  .cc-priv-dot { font-size: 10px; flex-shrink: 0; }
+  .cc-perf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5.5px; }
+  .cc-perf-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 4.5px 7.5px;
+    border-radius: 5px;
+    background: rgba(240, 229, 208, 0.55);
+    border: 1px solid rgba(154, 124, 82, 0.3);
+    font-family: var(--font-sans);
+    font-size: 10px;
+    min-width: 0;
+  }
+  .cc-perf-row .k { color: var(--ink-muted); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-perf-row .v { color: var(--ink-main); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+  .cc-perf-row .v.gold { color: #8c5a08; }
+  .cc-14d-box { padding-top: 4px; border-top: 1px dashed rgba(126, 100, 68, 0.32); }
+  .cc-14d-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--font-sans);
+    font-size: 9.6px;
+    margin-bottom: 3.5px;
+  }
+  .cc-14d-head .lbl { color: var(--ink-sub); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cc-14d-head .val { color: var(--accent-crimson); font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+  .cc-unissued-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 26px 24px;
+    background: rgba(252, 247, 236, 0.8);
+    border: 1.5px dashed rgba(154, 124, 82, 0.55);
+    border-radius: 8px;
+  }
+  .cc-unissued-emblem {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #3a2a1e;
+    border: 2px solid var(--gold-brass);
+    color: var(--gold-soft);
+    font-size: 22px;
+    line-height: 48px;
+    text-align: center;
+  }
+  .cc-unissued-title { font-family: var(--font-title); font-size: 18px; color: var(--ink-main); }
+  .cc-unissued-desc {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    color: var(--ink-sub);
+    line-height: 1.65;
+    max-width: 390px;
+    white-space: pre-line;
+  }
 </style>
 </head>
 <!-- ==================== [END OF PART 3 / 10] ==================== -->
@@ -3530,6 +3900,7 @@ let rumorFilter = "all";     // all | active | timed | branch | mod | ended
 let achFilter = "all";       // all | active | done | base | dawnguard | hearthfire | dragonborn
 let chronCategory = "all";   // all | location | adventure | milestone
 let chronSort = "latest";    // latest | oldest
+let creditCardLedgerMode = "current"; // current | lifetime
 let isRealIngame = false;
 
 (function initSavedPortrait() {
@@ -4172,6 +4543,426 @@ const portraitInner = portraitUrl
 
   list.push({ group: "profile", label: t("ui.tabs.profile", "Profile"), left: p1Left, right: p1Right });
 
+  // ---- [2] Credit Card (Optional: shown only when SkyrimCreditCard.dll provides creditCard data) ----
+  if (data.creditCard && typeof data.creditCard === "object") {
+    sectionIndex.creditCard = list.length;
+    const cc = data.creditCard;
+    const fmtCcNum = (v) => Math.round(Number(v) || 0).toLocaleString("en-US");
+    const fmtCcGold = (v) => `${fmtCcNum(v)}G`;
+    const ccMapLabel = (group, key, fallback) => {
+      if (key) {
+        const mapped = getLocaleValue(`ui.creditCard.${group}.${key}`, null);
+        if (typeof mapped === "string" && mapped.length > 0) return mapped;
+      }
+      return fallback || "";
+    };
+
+    if (!cc.issued) {
+      const ccUnissuedLeft = `
+        <div class="page page-left">
+          <div class="page-header-row">
+            <span class="section-pill">${esc(t("ui.creditCard.leftSectionTitle", "Credit Card Status"))}</span>
+            <span class="badge badge-muted">${esc(t("ui.creditCard.unissuedBadge", "Unissued"))}</span>
+          </div>
+          <div class="cc-unissued-card">
+            <div class="cc-unissued-emblem">💳</div>
+            <div class="cc-unissued-title">${esc(t("ui.creditCard.unissuedLeftTitle", "Credit Card Not Yet Issued"))}</div>
+            <div class="cc-unissued-desc">${esc(t("ui.creditCard.unissuedLeftDesc", ""))}</div>
+          </div>
+          <div class="page-footer-num">— ${pageNum++} —</div>
+        </div>`;
+
+      const ccUnissuedRight = `
+        <div class="page page-right">
+          <div class="page-header-row">
+            <span class="section-pill">${esc(t("ui.creditCard.rightSectionTitle", "Merchant Guild VVIP · Donations"))}</span>
+            <span class="badge badge-muted">${esc(ccMapLabel("ranks", "donation.tier_0", "(Unregistered)"))}</span>
+          </div>
+          <div class="cc-unissued-card">
+            <div class="cc-unissued-emblem">⚖</div>
+            <div class="cc-unissued-title">${esc(t("ui.creditCard.unissuedRightTitle", "Awaiting Merchant Guild Record"))}</div>
+            <div class="cc-unissued-desc">${esc(t("ui.creditCard.unissuedRightDesc", ""))}</div>
+          </div>
+          <div class="page-footer-num">— ${pageNum++} —</div>
+        </div>`;
+
+      list.push({
+        group: "creditCard",
+        label: t("ui.tabs.creditCard", "Credit Card"),
+        left: ccUnissuedLeft,
+        right: ccUnissuedRight
+      });
+    } else {
+      const isSuspended = Number(cc.statusIndex) === 2;
+      const isFrozen = Number(cc.statusIndex) === 1;
+      const tierName = ccMapLabel("tiers", cc.tierKey, cc.tierName);
+      const pendingTierName = ccMapLabel("tiers", cc.pendingTierKey, cc.pendingTierName);
+      const statusName = ccMapLabel("statuses", cc.statusKey, cc.statusName);
+      const tierBadgeCls = Number(cc.tierIndex) === 5 && !isSuspended ? "badge-daedric" : "badge-gold";
+      const statusBadgeCls = isSuspended ? "badge-crimson" : (isFrozen ? "badge-warn" : "badge-green");
+      const delinqCount = Number(cc.delinquencyCount) || 0;
+      const delinqBadgeCls = delinqCount > 0 ? "badge-crimson" : "badge-muted";
+
+      const af = cc.annualFee || {};
+      let alertHtml = "";
+      if (cc.finalWarningActive) {
+        alertHtml = `
+          <div class="cc-alert-banner crimson">
+            <span>⚠</span>
+            <span>${esc(t("ui.creditCard.alertFinalWarning", { hours: fmtCcNum(cc.finalWarningRemainingHours) }, ""))}</span>
+          </div>`;
+      } else if (isSuspended) {
+        alertHtml = `
+          <div class="cc-alert-banner crimson">
+            <span>⛔</span>
+            <span>${esc(t("ui.creditCard.alertSuspended", { fee: fmtCcGold(cc.recoveryFee) }, ""))}</span>
+          </div>`;
+      } else if (af.enabled && af.pending) {
+        const discText = af.discountApplied ? t("ui.creditCard.alertAnnualFeeDiscount", "") : "";
+        alertHtml = `
+          <div class="cc-alert-banner amber">
+            <span>✦</span>
+            <span>${esc(t("ui.creditCard.alertAnnualFee", { fee: fmtCcGold(af.feeAmount), discount: discText }, ""))}</span>
+          </div>`;
+      } else if (cc.demotionPending) {
+        alertHtml = `
+          <div class="cc-alert-banner amber">
+            <span>⚠</span>
+            <span>${esc(t("ui.creditCard.alertDemotion", { tier: pendingTierName }, ""))}</span>
+          </div>`;
+      }
+
+      const officialLimit = Number(cc.officialLimit) || 0;
+      const totalPrincipal = Number(cc.totalPrincipal) || 0;
+      const totalInterest = Number(cc.totalInterest) || 0;
+      const totalDebt = Number(cc.totalDebt) || 0;
+      const usedPct = officialLimit > 0 ? Math.min(100, Math.round((totalPrincipal / officialLimit) * 100)) : 0;
+
+      const xpSub = (cc.isDaedric || Number(cc.nextPromoXP) <= 0)
+        ? t("ui.creditCard.kpiXpMax", "Maximum Tier Reached (MAX)")
+        : t("ui.creditCard.kpiXpNext", { xp: fmtCcNum(cc.nextPromoXP) }, "Next Tier Goal {xp} XP");
+
+      const cycleSub = isSuspended
+        ? t("ui.creditCard.kpiCycleSuspended", "Card Suspended")
+        : (cc.revolvingActive
+            ? t("ui.creditCard.kpiCycleRevolving", "Revolving Active (350% Cap)")
+            : (totalDebt > 0 || cc.billCycleActive
+                ? t("ui.creditCard.kpiCycleNextBill", { days: fmtCcNum(cc.nextBillDays) }, "Next Statement in {days}d")
+                : t("ui.creditCard.kpiCycleNone", "No active billing cycle")));
+
+      const isLifetimeMode = creditCardLedgerMode === "lifetime";
+      const rawRows = isLifetimeMode
+        ? (Array.isArray(cc.lifetimeLedgers) ? cc.lifetimeLedgers : [])
+        : (Array.isArray(cc.currentLedgers) ? cc.currentLedgers : []);
+
+      const sortedRows = [...rawRows].sort((a, b) => (Number(b.total) || 0) - (Number(a.total) || 0));
+      let sumPrin = 0, sumInt = 0, sumTot = 0;
+      for (const r of sortedRows) {
+        sumPrin += Number(r.principal) || 0;
+        sumInt += Number(r.interest) || 0;
+        sumTot += Number(r.total) || 0;
+      }
+
+      const topSpendAmount = Number(cc.topSpendAmount) || 0;
+      const topHoldLabel = topSpendAmount > 0
+        ? ccMapLabel("holds", cc.topSpendHoldKey, cc.topSpendHoldName)
+        : "";
+      const topSpendBarHtml = topHoldLabel
+        ? `<div class="cc-top-spend-bar"><span>${esc(t("ui.creditCard.topSpendBadge", { hold: topHoldLabel, amount: fmtCcGold(topSpendAmount) }, "🏆 Top Spend: {hold} ({amount})"))}</span></div>`
+        : "";
+
+      const ledgerBodyHtml = sortedRows.length > 0
+        ? `
+          <div class="cc-table-wrap">
+            <table class="cc-ledger-table">
+              <thead>
+                <tr>
+                  <th>${esc(t("ui.creditCard.colHold", "Hold"))}</th>
+                  <th class="num">${esc(t("ui.creditCard.colPrincipal", "Principal"))}</th>
+                  <th class="num">${esc(t("ui.creditCard.colInterest", "Interest"))}</th>
+                  <th class="num">${esc(t("ui.creditCard.colTotal", "Total"))}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sortedRows.map(row => {
+                  const hName = ccMapLabel("holds", row.holdKey, row.holdName);
+                  return `
+                    <tr>
+                      <td class="hold-col">${esc(hName)}</td>
+                      <td class="num">${esc(fmtCcGold(row.principal))}</td>
+                      <td class="num">${esc(fmtCcGold(row.interest))}</td>
+                      <td class="num tot-col">${esc(fmtCcGold(row.total))}</td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>${esc(t("ui.creditCard.rowTotal", "Grand Total"))}</td>
+                  <td class="num">${esc(fmtCcGold(sumPrin))}</td>
+                  <td class="num">${esc(fmtCcGold(sumInt))}</td>
+                  <td class="num tot-col">${esc(fmtCcGold(sumTot))}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>`
+        : `<div class="cc-empty-state">${esc(isLifetimeMode ? t("ui.creditCard.emptyLifetime", "") : t("ui.creditCard.emptyCurrent", ""))}</div>`;
+
+      const ccLeft = `
+        <div class="page page-left">
+          <div class="page-header-row">
+            <span class="section-pill">${esc(t("ui.creditCard.leftSectionTitle", "Credit Card Status"))}</span>
+            <div class="cc-header-badges">
+              <span class="badge ${tierBadgeCls}">${esc(tierName)}</span>
+              <span class="badge ${statusBadgeCls}">${esc(statusName)}</span>
+              <span class="badge ${delinqBadgeCls}">${esc(t("ui.creditCard.delinquencyBadge", { count: delinqCount }, "Delinquencies: {count}"))}</span>
+            </div>
+          </div>
+
+          ${alertHtml}
+
+          <div class="cc-usage-box">
+            <div class="cc-usage-top">
+              <span class="cc-usage-label">${esc(t("ui.creditCard.usageLabel", "Principal Limit Usage"))}</span>
+              <span class="cc-usage-nums">${esc(fmtCcGold(totalPrincipal))} / ${esc(fmtCcGold(officialLimit))}<span class="pct">${usedPct}%</span></span>
+            </div>
+            <div class="cc-track">
+              <div class="cc-fill-gold" style="width:${usedPct > 0 ? Math.max(usedPct, 2) : 0}%"></div>
+            </div>
+          </div>
+
+          <div class="cc-kpi-grid">
+            <div class="cc-kpi-card">
+              <span class="cc-kpi-label">${esc(t("ui.creditCard.kpiRemaining", "Available Credit"))}</span>
+              <strong class="cc-kpi-val ${isSuspended || isFrozen ? "crimson" : "gold"}">${esc(fmtCcGold(cc.remainingLimit))}</strong>
+              <span class="cc-kpi-sub">${esc(t("ui.creditCard.kpiOfficialSub", { limit: fmtCcGold(officialLimit) }, "Principal Limit {limit}"))}</span>
+            </div>
+            <div class="cc-kpi-card">
+              <span class="cc-kpi-label">${esc(t("ui.creditCard.kpiDebt", "Current Balance"))}</span>
+              <strong class="cc-kpi-val ${totalDebt > 0 ? "crimson" : ""}">${esc(fmtCcGold(totalDebt))}</strong>
+              <span class="cc-kpi-sub">${esc(t("ui.creditCard.kpiDebtSub", { principal: fmtCcGold(totalPrincipal), interest: fmtCcGold(totalInterest) }, "Principal {principal} · Interest {interest}"))}</span>
+            </div>
+            <div class="cc-kpi-card">
+              <span class="cc-kpi-label">${esc(t("ui.creditCard.kpiXp", "Credit XP"))}</span>
+              <strong class="cc-kpi-val">${esc(fmtCcNum(cc.xp))} XP</strong>
+              <span class="cc-kpi-sub" title="${esc(xpSub)}">${esc(xpSub)}</span>
+            </div>
+            <div class="cc-kpi-card">
+              <span class="cc-kpi-label">${esc(t("ui.creditCard.kpiBankruptcy", "Bankruptcy Cap"))}</span>
+              <strong class="cc-kpi-val ${isSuspended ? "muted" : ""}">${esc(fmtCcGold(cc.bankruptcyLine))}</strong>
+              <span class="cc-kpi-sub" title="${esc(cycleSub)}">${esc(cycleSub)}</span>
+            </div>
+          </div>
+
+          <div class="cc-panel grow">
+            <div class="cc-panel-head">
+              <span class="cc-panel-title">${esc(t("ui.creditCard.ledgerTitle", "📜 Regional Ledgers"))}</span>
+              <div class="cc-toggle-group">
+                <button type="button" class="cc-toggle-btn ${!isLifetimeMode ? "active" : ""}" onclick="setCreditCardLedgerMode('current')">${esc(t("ui.creditCard.toggleCurrent", "Current Unpaid"))}</button>
+                <button type="button" class="cc-toggle-btn ${isLifetimeMode ? "active" : ""}" onclick="setCreditCardLedgerMode('lifetime')">${esc(t("ui.creditCard.toggleLifetime", "All-Time Spent"))}</button>
+              </div>
+            </div>
+            ${topSpendBarHtml}
+            ${ledgerBodyHtml}
+          </div>
+
+          <div class="page-footer-num">— ${pageNum++} —</div>
+        </div>`;
+
+      // Right Page: Merchant Guild VVIP Donations, Privileges & Weekly Summary
+      const don = cc.donation || {};
+      const priv = don.privileges || {};
+      const totalDonated = Number(don.totalDonatedGold) || 0;
+      const goldToNext = Number(don.goldToNextVisibleRank) || 0;
+      const isHiddenRank = Boolean(don.isHiddenRank);
+      const isMaxVisibleRank = Boolean(don.isMaxVisibleRank) || (!don.hasNextVisibleRank && !isHiddenRank);
+      const curRankTitle = ccMapLabel("ranks", don.currentRankKey, don.currentRankTitle || "(Unregistered)");
+      const nextRankTitle = ccMapLabel("ranks", don.nextVisibleRankKey, don.nextVisibleRankTitle || "");
+
+      const nextTargetTotal = totalDonated + goldToNext;
+      const donPct = don.hasNextVisibleRank && nextTargetTotal > 0
+        ? Math.min(100, Math.round((totalDonated / nextTargetTotal) * 100))
+        : 100;
+
+      const donSubText = don.hasNextVisibleRank
+        ? t("ui.creditCard.donationSubNext", { pct: donPct }, "Next Title {pct}%")
+        : (isHiddenRank
+            ? t("ui.creditCard.donationSubLegend", "Myth Awakened")
+            : t("ui.creditCard.donationSubMax", "Highest Official Title"));
+
+      const donNextText = don.hasNextVisibleRank
+        ? t("ui.creditCard.donationNextGoal", { rank: nextRankTitle, gold: fmtCcGold(goldToNext) }, "{gold} to {rank}")
+        : (isHiddenRank
+            ? t("ui.creditCard.donationHiddenReached", "Mythic Title Awakened")
+            : t("ui.creditCard.donationMaxReached", "Highest Official Title Reached"));
+
+      const rankBadgeCls = isHiddenRank
+        ? "badge-daedric"
+        : (totalDonated > 0 && !don.lockedByDemotion ? "badge-gold" : "badge-muted");
+
+      let donNoteHtml = "";
+      if (don.lockedByDemotion) {
+        donNoteHtml = `<div class="cc-preserve-note">${esc(t("ui.creditCard.donationLockedDemotion", ""))}</div>`;
+      } else if (isMaxVisibleRank && !isHiddenRank) {
+        donNoteHtml = `<div class="cc-legend-hint">${esc(t("ui.creditCard.donationHiddenHint", ""))}</div>`;
+      } else if (!cc.isDaedric && totalDonated === 0) {
+        donNoteHtml = `<div class="cc-preserve-note">${esc(t("ui.creditCard.donationLockedTier", ""))}</div>`;
+      }
+
+      // VVIP Privileges (Unlocked = Green with live stats / Locked = Gray with unlock requirement only / Hidden 1B = only when unlocked)
+      const privItems = [];
+      if (priv.blessingAvailable) {
+        privItems.push({
+          cls: "active",
+          icon: "✦",
+          text: t("ui.creditCard.privBlessingActive", { pct: fmtCcNum(priv.blessingDamageBonusPct) }, "")
+        });
+        privItems.push({
+          cls: "active",
+          icon: "🛡",
+          text: t("ui.creditCard.privShieldActive", {
+            hp: fmtCcNum(priv.goldShieldHealthThresholdPct || 30),
+            absorb: fmtCcNum(priv.goldShieldAbsorbPct),
+            cost: fmtCcGold(priv.goldShieldCostPerDmg)
+          }, "")
+        });
+      } else {
+        privItems.push({
+          cls: "",
+          icon: "🔒",
+          text: t("ui.creditCard.privLockedPatron", "Locked Privilege — Unlocks at Daedric Tier · 'Merchant Guild Patron'")
+        });
+      }
+
+      if (priv.bountyNegotiationAvailable) {
+        privItems.push({
+          cls: "active",
+          icon: "⚖",
+          text: t("ui.creditCard.privBountyActive", { pct: fmtCcNum(priv.bountyNegotiationRatePct) }, "")
+        });
+      } else {
+        privItems.push({
+          cls: "",
+          icon: "🔒",
+          text: t("ui.creditCard.privLockedEnvoy", "Locked Privilege — Unlocks at Active Daedric · 'Envoy of the Golden Scales'")
+        });
+      }
+
+      if (priv.maxBarterPricePassive) {
+        privItems.push({
+          cls: "hidden-perk",
+          icon: "👑",
+          text: t("ui.creditCard.privHiddenActive", "Hidden Privilege: Maximum Barter Prices Passive Active")
+        });
+      }
+
+      let d14Html = "";
+      if (cc.isDaedric && af.enabled) {
+        const thresh = Math.max(1, Number(af.discountThreshold) || 30000);
+        const spent14 = Number(af.recent14DaySpend) || 0;
+        const pct14 = Math.min(100, Math.round((spent14 / thresh) * 100));
+        d14Html = `
+          <div class="cc-14d-box">
+            <div class="cc-14d-head">
+              <span class="lbl">${esc(t("ui.creditCard.daedric14dLabel", "Daedric 14-Day Spend"))}</span>
+              <span class="val">${esc(fmtCcGold(spent14))} / ${esc(fmtCcGold(thresh))} (${pct14}%)</span>
+            </div>
+            <div class="cc-track">
+              <div class="cc-fill-brass" style="width:${pct14 > 0 ? Math.max(pct14, 2) : 0}%"></div>
+            </div>
+          </div>`;
+      }
+
+      const priorityText = cc.preferCardFirst
+        ? t("ui.creditCard.priorityCard", "Card First")
+        : t("ui.creditCard.priorityCash", "Cash First");
+
+      const ccRight = `
+        <div class="page page-right">
+          <div class="page-header-row">
+            <span class="section-pill">${esc(t("ui.creditCard.rightSectionTitle", "Merchant Guild VVIP · Donations"))}</span>
+            <span class="badge ${rankBadgeCls}">${esc(curRankTitle)}</span>
+          </div>
+
+          <div class="cc-right-stack">
+            <div class="cc-panel">
+              <div class="cc-panel-head">
+                <span class="cc-panel-title">${esc(t("ui.creditCard.donationTitle", "🏛 Merchant Guild Donations"))}</span>
+                <span class="cc-panel-sub">${esc(donSubText)}</span>
+              </div>
+              <div class="cc-kv-grid">
+                <div class="cc-kv-box">
+                  <span class="cc-kv-label">${esc(t("ui.creditCard.donationTotalLabel", "Total Donated"))}</span>
+                  <strong class="cc-kv-val gold">${esc(fmtCcGold(totalDonated))}</strong>
+                </div>
+                <div class="cc-kv-box">
+                  <span class="cc-kv-label">${esc(t("ui.creditCard.donationNextLabel", "Next Title Goal"))}</span>
+                  <strong class="cc-kv-val" style="font-size:10.8px;" title="${esc(donNextText)}">${esc(donNextText)}</strong>
+                </div>
+              </div>
+              <div class="cc-track">
+                <div class="cc-fill-brass" style="width:${donPct > 0 ? Math.max(donPct, 2) : 0}%"></div>
+              </div>
+              ${donNoteHtml}
+            </div>
+
+            <div class="cc-panel">
+              <div class="cc-panel-head">
+                <span class="cc-panel-title">${esc(t("ui.creditCard.privTitle", "✨ Active VVIP Privileges"))}</span>
+                <span class="cc-panel-sub">${esc(priv.blessingAvailable ? t("ui.creditCard.privStatusActive", "Active") : t("ui.creditCard.privStatusLocked", "Locked"))}</span>
+              </div>
+              <ul class="cc-priv-list">
+                ${privItems.map(p => `
+                  <li class="cc-priv-item ${p.cls}">
+                    <span class="cc-priv-dot">${p.icon}</span>
+                    <span>${esc(p.text)}</span>
+                  </li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="cc-panel">
+              <div class="cc-panel-head">
+                <span class="cc-panel-title">${esc(t("ui.creditCard.summaryTitle", "📊 Weekly Spending · Settings"))}</span>
+                <span class="badge ${cc.preferCardFirst ? "badge-blue" : "badge-muted"}">${esc(priorityText)}</span>
+              </div>
+              <div class="cc-perf-grid">
+                <div class="cc-perf-row">
+                  <span class="k">${esc(t("ui.creditCard.priorityLabel", "Payment Priority"))}</span>
+                  <span class="v">${esc(priorityText)}</span>
+                </div>
+                <div class="cc-perf-row">
+                  <span class="k">${esc(t("ui.creditCard.weeklySpentLabel", "Weekly Principal Spent"))}</span>
+                  <span class="v">${esc(fmtCcGold(cc.weeklyPrincipalSpent))}</span>
+                </div>
+                <div class="cc-perf-row">
+                  <span class="k">${esc(t("ui.creditCard.weeklyMidPayLabel", "Weekly Early Repaid"))}</span>
+                  <span class="v">${esc(fmtCcGold(cc.weeklyMidPaidTotal))}</span>
+                </div>
+                <div class="cc-perf-row">
+                  <span class="k">${esc(t("ui.creditCard.lifetimeSpentLabel", "All-Time Card Spend"))}</span>
+                  <span class="v gold">${esc(fmtCcGold(cc.lifetimeTotalSpent))}</span>
+                </div>
+              </div>
+              ${d14Html}
+            </div>
+
+            <div class="closing-footer">
+              <div class="closing-quote">${esc(t("ui.creditCard.footerQuote", ""))}</div>
+              <div class="wax-seal">${esc(t("ui.creditCard.waxSeal", "GUILD"))}</div>
+            </div>
+          </div>
+
+          <div class="page-footer-num">— ${pageNum++} —</div>
+        </div>`;
+
+      list.push({
+        group: "creditCard",
+        label: t("ui.tabs.creditCard", "Credit Card"),
+        left: ccLeft,
+        right: ccRight
+      });
+    }
+  }
+
 // ---- [2+] Faction Standing ----
   sectionIndex.factions = list.length;
   const visibleFactions = getVisibleFactions(data);
@@ -4645,6 +5436,14 @@ function setChronFilter(cat, sort) {
   jumpSpread(sectionIndex.chronicle);
 }
 
+function setCreditCardLedgerMode(nextMode) {
+  creditCardLedgerMode = (nextMode === "lifetime") ? "lifetime" : "current";
+  rebuildBook(true);
+  if (typeof sectionIndex.creditCard === "number") {
+    jumpSpread(sectionIndex.creditCard);
+  }
+}
+
 function makeSpreadDom(spreadObj) {
   const el = document.createElement("div");
   el.className = "book-spread";
@@ -4673,18 +5472,42 @@ function renderTabs() {
   const rumorBadge = rumorUrgent > 0 ? `🔥${rumorUrgent}` : `${rumors.length}`;
 
   const defs = [
-    { key: "profile",      title: t("ui.tabs.profile", "Profile"),           idx: sectionIndex.profile,      count: null },
+    { key: "profile", title: t("ui.tabs.profile", "Profile"), idx: sectionIndex.profile, count: null }
+  ];
+
+  if (currentData.creditCard && typeof currentData.creditCard === "object" && typeof sectionIndex.creditCard === "number") {
+    const cc = currentData.creditCard;
+    let ccPill = t("ui.creditCard.tabUnissued", "Unissued");
+    if (cc.issued) {
+      if (Number(cc.statusIndex) === 2) {
+        ccPill = t("ui.creditCard.tabSuspended", "Suspended");
+      } else {
+        const mappedTier = cc.tierKey ? getLocaleValue(`ui.creditCard.tiers.${cc.tierKey}`, null) : null;
+        ccPill = (typeof mappedTier === "string" && mappedTier.length > 0) ? mappedTier : (cc.tierName || "");
+      }
+    }
+    defs.push({
+      key: "creditCard",
+      title: t("ui.tabs.creditCard", "Credit Card"),
+      idx: sectionIndex.creditCard,
+      count: ccPill,
+      isCcTier: true
+    });
+  }
+
+  defs.push(
     { key: "factions",     title: t("ui.tabs.factions", "Factions"),         idx: sectionIndex.factions,     count: `${getVisibleFactions(currentData).length}` },
     { key: "location",     title: t("ui.tabs.location", "Places"),           idx: sectionIndex.location,     count: null },
     { key: "adventures",   title: t("ui.tabs.adventures", "Quests"),         idx: sectionIndex.adventures,   count: null },
     { key: "rumors",       title: t("ui.tabs.rumors", "Rumors"),             idx: sectionIndex.rumors,       count: rumorBadge },
     { key: "achievements", title: t("ui.tabs.achievements", "Achievements"), idx: sectionIndex.achievements, count: `${achDone}/${achs.length}` },
     { key: "chronicle",    title: t("ui.tabs.chronicle", "Chronicle"),       idx: sectionIndex.chronicle,    count: `${currentData.chronicle.length}` }
-  ];
+  );
 
   tabsEl.innerHTML = defs.map(d => {
     const isAct = d.key === curGroup;
-    const badge = d.count ? `<span class="tab-count">${esc(d.count)}</span>` : "";
+    const pillCls = (d.isCcTier && isAct) ? " cc-tier-pill" : "";
+    const badge = d.count ? `<span class="tab-count${pillCls}">${esc(d.count)}</span>` : "";
     return `<button class="tab-btn ${isAct ? "active" : ""}" onclick="jumpSpread(${d.idx})">${esc(d.title)}${badge}</button>`;
   }).join("");
 }
