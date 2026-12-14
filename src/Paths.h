@@ -61,4 +61,7 @@ namespace JournalPaths
 
     // Optional C++ string localization overrides (SkyrimAdventureJournal_Strings.ini)
     std::unordered_map<std::string, std::string> LoadStringOverrides();
+
+    // Optional live query into SkyrimCreditCard.dll (SEH-protected; returns empty if absent)
+    std::string QueryCreditCardSummaryJson();
 }
