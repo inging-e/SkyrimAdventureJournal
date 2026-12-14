@@ -1,5 +1,5 @@
 // ============================================================================
-// SkyrimAdventureJournal (Global/EN Base) - src/main.cpp (v1.0) [Part 1 / 12]
+// SkyrimAdventureJournal (Hybrid Multi-Language) - src/main.cpp (v1.1) [Part 1 / 12]
 // ============================================================================
 #include "PCH.h"
 #include "Paths.h"
@@ -3923,7 +3923,7 @@ std::vector<QuestSyncRow> rows;
         out << "[AI WRITING INSTRUCTIONS — Upload this file to any AI chat and ask it to write your journal JSON]\n";
         out << "====================================================================\n";
         out << "Read the [Skyrim Adventure Raw Data] below and output ONLY a JSON code block (```json ... ```)\n";
-        out << "for my Skyrim Adventure Journal HTML book (v1.0). No intro text or commentary.\n\n";
+        out << "for my Skyrim Adventure Journal HTML book (v1.1). No intro text or commentary.\n\n";
         out << "Writing Rules:\n";
         out << "1. Voice & Immersion: Write in a lore-friendly Elder Scrolls / Skyrim adventurer voice.\n";
         if (isFemale) {
@@ -4847,7 +4847,7 @@ if (visibleActive) {
             WriteJournalPromptHeader(txt, isFemale);
 
             txt << "====================================================================\n";
-            txt << "[Skyrim Adventure Raw Data v1.0]\n";
+            txt << "[Skyrim Adventure Raw Data v1.1]\n";
             txt << "Exported At: " << GetCurrentRealTimestamp("%Y-%m-%d %H:%M:%S") << " (" << triggerReason << ")\n";
             txt << "====================================================================\n\n";
 
@@ -5009,7 +5009,7 @@ if (visibleActive) {
 
         std::ostringstream js;
         js << "{\n";
-        js << "  \"version\": \"1.0\",\n";
+        js << "  \"version\": \"1.1\",\n";
         js << "  \"exportedAt\": \"" << EscapeJson(GetCurrentRealTimestamp("%Y-%m-%d %H:%M:%S")) << "\",\n";
         js << "  \"trigger\": \"" << EscapeJson(triggerReason) << "\",\n";
         js << "  \"gameDate\": \"" << EscapeJson(gameDateStr) << "\",\n";
@@ -5876,7 +5876,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
     SKSE::Init(a_skse);
     InitializeLogging();
 
-    SKSE::log::info("SkyrimAdventureJournal v1.0 (Global/EN Base) loaded!");
+    SKSE::log::info("SkyrimAdventureJournal v1.1 (Hybrid Multi-Language) loaded!");
 
     if (auto* serialization = SKSE::GetSerializationInterface()) {
         serialization->SetUniqueID(kSerializationUniqueID);
