@@ -1,12 +1,12 @@
 <!-- =========================================================================
-     SkyrimAdventureJournal_Book.html (Global/EN v1.0) [Part 1 / 10]
+     SkyrimAdventureJournal_Book.html (Hybrid v1.1) [Part 1 / 10]
      ========================================================================= -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Skyrim Adventure Journal — Book v1.0</title>
+<title>Skyrim Adventure Journal — Book v1.1</title>
 <script src="locale.js"></script>
 
 <style>
@@ -1917,7 +1917,7 @@
 <!-- Top Browser Toolbar -->
 <div class="top-toolbar">
   <div class="toolbar-group">
-    <span class="toolbar-title" id="toolbarTitle">📖 Skyrim Adventure Journal v1.0</span>
+    <span class="toolbar-title" id="toolbarTitle">📖 Skyrim Adventure Journal v1.1</span>
     <label class="btn" id="btnLoadJson" title="Load *_journal_data.json exported by the SKSE plugin or an AI JSON overlay">
       <span id="lblLoadJson">📂 Load JSON</span>
       <input type="file" id="jsonFileInput" accept=".json,.txt" style="display:none" />
@@ -2050,7 +2050,7 @@ function applyLocaleChrome() {
   if (fonts.serif) rootStyle.setProperty("--font-serif", fonts.serif);
   if (fonts.sans) rootStyle.setProperty("--font-sans", fonts.sans);
 
-  document.title = t("ui.pageTitle", "Skyrim Adventure Journal — Book v1.0");
+  document.title = t("ui.pageTitle", "Skyrim Adventure Journal — Book v1.1");
 
   const setTxt = (id, path, fb) => {
     const el = document.getElementById(id);
@@ -2062,7 +2062,7 @@ function applyLocaleChrome() {
   };
 
   setTxt("exitPreviewBtn", "ui.exitPreviewBtn", "Open Browser Tools (ESC)");
-  setTxt("toolbarTitle", "ui.toolbarTitle", "📖 Skyrim Adventure Journal v1.0");
+  setTxt("toolbarTitle", "ui.toolbarTitle", "📖 Skyrim Adventure Journal v1.1");
   setTxt("lblLoadJson", "ui.toolbar.loadJson", "📂 Load JSON");
   setAttr("btnLoadJson", "title", "ui.toolbar.loadJsonTitle", "Load *_journal_data.json or AI overlay");
   setTxt("lblLoadPortrait", "ui.toolbar.loadPortrait", "🖼️ Set Portrait");
@@ -3184,7 +3184,7 @@ function buildRumors(data) {
 }
 
 /* =========================================================================
-   8. JSON Normalizer (DLL v1.0 Global/EN Base + AI Overlay Compatible)
+   8. JSON Normalizer (DLL v1.1 Hybrid Base + AI Overlay Compatible)
    ========================================================================= */
 function pickFactionComment(meta, isJoined, rank, collection, lVars) {
   let raw = meta.unjoined || "";
@@ -3506,7 +3506,7 @@ built.push({
    9. Global State & Utilities
    ========================================================================= */
 const FALLBACK_MIN_DATA = {
-  version: "1.0",
+  version: "1.1",
   journalTitle: "Dragonborn's Skyrim Journal",
   dayLabel: "Day 1",
   gameDate: "17th of Last Seed, 4E 201",
