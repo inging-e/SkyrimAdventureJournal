@@ -1235,6 +1235,10 @@ namespace JournalPaths
             }
 
             const std::string targetPlayerKey = ToLowerAscii(Trim(playerName));
+            if (targetPlayerKey.empty()) {
+                setDiag("skip-empty-player-name");
+                return "";
+            }
             std::filesystem::path preferredPath;
 
             // Priority 1: Direct lookup of active/just-saved .ess file
