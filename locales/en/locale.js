@@ -88,9 +88,8 @@ window.SAJ_LOCALE = {
     maleFull: "Male"
   },
 /* ==================== [END OF PART 1 / 14] ==================== */
-  /* ==================== [START OF PART 2 / 14] ==================== */
+/* ==================== [START OF PART 2 / 14] ==================== */
   ui: {
-    ui: {
     pageTitle: "Skyrim Adventure Journal — Book v1.1",
     toolbarTitle: "📖 Skyrim Adventure Journal v1.1",
     exitPreviewBtn: "Open Browser Tools (ESC)",
@@ -143,6 +142,7 @@ window.SAJ_LOCALE = {
 
     tabs: {
       profile: "Profile",
+      creditCard: "Credit Card",
       factions: "Factions",
       location: "Places",
       adventures: "Quests",
@@ -408,6 +408,127 @@ window.SAJ_LOCALE = {
         "\"Another thrilling leg across Skyrim in the books! I can't wait to see what wonders wait around the next bend.\"",
       bubbleMale:
         "\"Through bitter wind and ancient stone, the road carries on. Here stands the record of what was endured and won.\""
+    },
+
+    creditCard: {
+      tabUnissued: "Unissued",
+      tabSuspended: "Suspended",
+      leftSectionTitle: "Credit Card Status",
+      rightSectionTitle: "Merchant Guild VVIP · Donations",
+      delinquencyBadge: "Delinquencies: {count}",
+      usageLabel: "Principal Limit Usage",
+
+      alertFinalWarning: "2nd Delinquency Final Warning — {hours}h remaining (Bankruptcy & Hold bounties if unresolved)",
+      alertSuspended: "Your card is suspended due to bankruptcy. Pay the {fee} recovery fee in the Credit Card Manager to reopen at Iron tier.",
+      alertAnnualFee: "14-Day Daedric Annual Fee due: {fee}{discount} — Review in the Credit Card Manager",
+      alertAnnualFeeDiscount: " (50% 14-day spend discount applied)",
+      alertDemotion: "Credit XP dropped — demotion to [{tier}] tier is pending. (Applies once debt clears)",
+
+      kpiRemaining: "Available Credit",
+      kpiOfficialSub: "Principal Limit {limit}",
+      kpiDebt: "Current Balance",
+      kpiDebtSub: "Principal {principal} · Interest {interest}",
+      kpiXp: "Credit XP",
+      kpiXpMax: "Maximum Tier Reached (MAX)",
+      kpiXpNext: "Next Tier Goal {xp} XP",
+      kpiBankruptcy: "Bankruptcy Cap",
+      kpiCycleSuspended: "Card Suspended",
+      kpiCycleRevolving: "Revolving Active (350% Cap)",
+      kpiCycleNextBill: "Next Statement in {days}d",
+      kpiCycleNone: "No active billing cycle",
+
+      ledgerTitle: "📜 Regional Ledgers",
+      toggleCurrent: "Current Unpaid",
+      toggleLifetime: "All-Time Spent",
+      topSpendBadge: "🏆 Top Spend: {hold} ({amount})",
+      colHold: "Hold",
+      colPrincipal: "Principal",
+      colInterest: "Interest",
+      colTotal: "Total",
+      rowTotal: "Grand Total",
+      emptyCurrent: "You currently have no outstanding regional debt.\nYour credit ledger is completely clear.",
+      emptyLifetime: "No cumulative regional card spending recorded yet.\nCard purchases at merchants will accumulate here by Hold.",
+
+      donationTitle: "🏛 Merchant Guild Donations",
+      donationSubNext: "Next Title {pct}%",
+      donationSubMax: "Highest Official Title",
+      donationSubLegend: "Myth Awakened",
+      donationTotalLabel: "Total Donated",
+      donationNextLabel: "Next Title Goal",
+      donationNextGoal: "{gold} to {rank}",
+      donationMaxReached: "Highest Official Title Reached",
+      donationHiddenReached: "Mythic Title Awakened",
+      donationHiddenHint: "✨ Among the oldest vault-keepers, whispers speak of a forgotten legend beyond even the Grand Overlord's crown—reserved for a lone soul who offers wealth beyond mortal comprehension...",
+      donationLockedDemotion: "🔒 Your cumulative donations and earned title are safely preserved and will reactivate immediately upon returning to Daedric tier.",
+      donationLockedTier: "✦ Reach Daedric tier to unlock Merchant Guild cumulative donations and VVIP privileges.",
+
+      privTitle: "✨ Active VVIP Privileges",
+      privStatusActive: "Active",
+      privStatusLocked: "Locked",
+      privBlessingActive: "[Guild's Blessing] Damage Boost +{pct}%",
+      privShieldActive: "Gold Shield (<{hp}% HP): Absorbs {absorb}% damage ({cost} per dmg)",
+      privBountyActive: "Remote [Bounty Negotiation]: Settle bounties for {pct}% cost",
+      privHiddenActive: "Hidden Privilege: Maximum Barter Prices Passive Active",
+      privLockedPatron: "Locked Privilege — Unlocks at Daedric Tier · 'Merchant Guild Patron'",
+      privLockedEnvoy: "Locked Privilege — Unlocks at Active Daedric · 'Envoy of the Golden Scales'",
+
+      summaryTitle: "📊 Weekly Spending · Settings",
+      priorityCard: "Card First",
+      priorityCash: "Cash First",
+      priorityLabel: "Payment Priority",
+      weeklySpentLabel: "Weekly Principal Spent",
+      weeklyMidPayLabel: "Weekly Early Repaid",
+      lifetimeSpentLabel: "All-Time Card Spend",
+      daedric14dLabel: "Daedric 14-Day Spend (50% Fee Discount Goal)",
+
+      footerQuote: "\"The Merchant Guild values your honorable credit and prosperity across Skyrim.\"",
+      waxSeal: "GUILD",
+
+      unissuedBadge: "Unissued",
+      unissuedLeftTitle: "Credit Card Not Yet Issued",
+      unissuedLeftDesc: "A courier from the Skyrim Merchant Guild will soon deliver your [Iron Credit Card].\n\nOnce received, you can review your credit tier, available limit, and regional debt & spending ledgers right here.",
+      unissuedRightTitle: "Awaiting Merchant Guild Record",
+      unissuedRightDesc: "Use your credit card responsibly and ascend to Daedric tier to receive the Merchant Guild VVIP Invitation.\n\nYour cumulative donation title and unlocked VVIP privileges will then be recorded on this page.",
+
+      tiers: {
+        "tiers.iron": "Iron",
+        "tiers.steel": "Steel",
+        "tiers.glass": "Glass",
+        "tiers.gold": "Gold",
+        "tiers.ebony": "Ebony",
+        "tiers.daedric": "Daedric"
+      },
+      statuses: {
+        "status.active": "Active",
+        "status.limit_frozen": "Limit Reached",
+        "status.suspended": "Suspended"
+      },
+      holds: {
+        "holds.whiterun": "Whiterun",
+        "holds.haafingar": "Haafingar",
+        "holds.eastmarch": "Eastmarch",
+        "holds.rift": "The Rift",
+        "holds.reach": "The Reach",
+        "holds.falkreath": "Falkreath",
+        "holds.hjaalmarch": "Hjaalmarch",
+        "holds.pale": "The Pale",
+        "holds.winterhold": "Winterhold",
+        "holds.merchant_guild": "Merchant Guild"
+      },
+      ranks: {
+        "donation.tier_0": "(Unregistered)",
+        "donation.tier_1": "Merchant Guild Patron",
+        "donation.tier_2": "Merchant Guild Sworn",
+        "donation.tier_3": "Merchant Guild Member",
+        "donation.tier_4": "Merchant Guild Steward",
+        "donation.tier_5": "Envoy of the Golden Scales",
+        "donation.tier_6": "Merchant Guild Councilor",
+        "donation.tier_7": "Tamriel Caravan Master",
+        "donation.tier_8": "Warden of the Golden Vault",
+        "donation.tier_9": "Imperial Trade Consul",
+        "donation.tier_10": "Grand Overlord of the Guild",
+        "donation.tier_hidden": "[Avatar of Gold]"
+      }
     }
   },
 /* ==================== [END OF PART 2 / 14] ==================== */
