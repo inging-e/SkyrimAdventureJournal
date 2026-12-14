@@ -1439,5 +1439,49 @@ namespace JournalPaths
         }
         return kv;
     }
+
+    namespace
+    {
+        using SCCGetJournalSummaryFn = bool (*)(char*, std::size_t);
+
+        // MSVC C2712 방지: __try 블록 안에는 소멸자가 있는 C++ 객체를 두지 않음
+        bool SafeCallCreditCardSummarySEH(char* a_buf, std::size_t a_bufSize)
+        {
+            if (!a_buf || a_bufSize < 2) {
+                return false;
+            }
+            a_buf[0] = '\0';
+            __try {
+                HMODULE hMod = GetModuleHandleW(L"SkyrimCreditCard.dll");
+                if (!hMod) {
+                    return false;
+                }
+                auto fn = reinterpret_cast<SCCGetJournalSummaryFn>(
+                    GetProcAddress(hMod, "SCC_GetJournalSummaryJson"));
+                if (!fn) {
+                    return false;
+                }
+                return fn(a_buf, a_bufSize);
+            } __except (1) {
+                a_buf[0] = '\0';
+                return false;
+            }
+        }
+    }
+
+    std::string QueryCreditCardSummaryJson()
+    {
+        constexpr std::size_t kBufSize = 65536;
+        std::vector<char> buf(kBufSize, '\0');
+        if (!SafeCallCreditCardSummarySEH(buf.data(), buf.size())) {
+            return "";
+        }
+        buf.back() = '\0';
+        std::string raw = Trim(std::string(buf.data()));
+        if (raw.size() < 2 || raw.front() != '{' || raw.back() != '}') {
+            return "";
+        }
+        return raw;
+    }
 }
 // ==================== [END OF PART 4 / 4] ====================
