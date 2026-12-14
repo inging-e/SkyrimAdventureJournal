@@ -1,0 +1,130 @@
+name: Build SkyrimAdventureJournal Hybrid FOMOD
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Clone CommonLibSSE-NG
+        shell: pwsh
+        run: |
+          git clone --depth 1 https://github.com/CharmedBaryon/CommonLibSSE-NG.git extern/CommonLibSSE-NG
+
+      - name: Fetch official PrismaUI_API.h
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "src/PrismaUI_API.h")) {
+            git clone --depth 1 https://github.com/PrismaUI-SKSE/framework.git extern/PrismaUI
+            $hdr = Get-ChildItem -Path "extern/PrismaUI" -Filter "PrismaUI_API.h" -Recurse | Select-Object -First 1
+            if (-not $hdr) {
+              Write-Error "PrismaUI_API.h was not found in PrismaUI-SKSE/framework!"
+              exit 1
+            }
+            Copy-Item $hdr.FullName -Destination "src/PrismaUI_API.h"
+            Write-Host "Fetched PrismaUI_API.h from $($hdr.FullName)"
+          }
+
+      - name: Setup vcpkg and install dependencies
+        shell: pwsh
+        run: |
+          $vcpkgRoot = $env:VCPKG_INSTALLATION_ROOT
+          if (-not $vcpkgRoot -or -not (Test-Path "$vcpkgRoot\vcpkg.exe")) {
+            if (Test-Path "C:\vcpkg\vcpkg.exe") {
+              $vcpkgRoot = "C:\vcpkg"
+            } else {
+              git clone --depth 1 https://github.com/microsoft/vcpkg.git C:\vcpkg
+              & "C:\vcpkg\bootstrap-vcpkg.bat" -disableMetrics
+              $vcpkgRoot = "C:\vcpkg"
+            }
+          }
+          "VCPKG_ROOT=$vcpkgRoot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & "$vcpkgRoot\vcpkg.exe" install spdlog:x64-windows-static-md rapidcsv:x64-windows-static-md xbyak:x64-windows-static-md
+
+      - name: Configure CMake (SE + AE Universal)
+        shell: pwsh
+        run: |
+          cmake -B build -A x64 `
+            -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" `
+            -DVCPKG_TARGET_TRIPLET=x64-windows-static-md `
+            -DVCPKG_MANIFEST_MODE=OFF `
+            -DENABLE_SKYRIM_SE=ON `
+            -DENABLE_SKYRIM_AE=ON `
+            -DENABLE_SKYRIM_VR=OFF `
+            -DSKSE_SUPPORT_XBYAK=OFF `
+            -DBUILD_TESTS=OFF
+
+      - name: Build Release DLL
+        shell: pwsh
+        run: |
+          cmake --build build --config Release --parallel
+
+      - name: Package MO2-ready Hybrid FOMOD
+        shell: pwsh
+        run: |
+          $requiredFiles = @(
+            "SkyrimAdventureJournal_Book.html",
+            "fomod/info.xml",
+            "fomod/ModuleConfig.xml",
+            "locales/en/SkyrimAdventureJournal.ini",
+            "locales/en/SkyrimAdventureJournal_Strings.ini",
+            "locales/en/locale.js",
+            "locales/kr/SkyrimAdventureJournal.ini",
+            "locales/kr/SkyrimAdventureJournal_Strings.ini",
+            "locales/kr/locale.js"
+          )
+          foreach ($f in $requiredFiles) {
+            if (-not (Test-Path $f)) {
+              Write-Error "Required file not found: $f"
+              exit 1
+            }
+          }
+
+          $dll = Get-ChildItem -Path "build" -Filter "SkyrimAdventureJournal.dll" -Recurse | Select-Object -First 1
+          if (-not $dll) {
+            Write-Error "SkyrimAdventureJournal.dll was not found!"
+            exit 1
+          }
+
+          # Create FOMOD directory structure
+          New-Item -ItemType Directory -Force -Path "dist/fomod" | Out-Null
+          New-Item -ItemType Directory -Force -Path "dist/00_Core/SKSE/Plugins" | Out-Null
+          New-Item -ItemType Directory -Force -Path "dist/00_Core/PrismaUI/views/SkyrimAdventureJournal" | Out-Null
+          New-Item -ItemType Directory -Force -Path "dist/01_EN/SKSE/Plugins" | Out-Null
+          New-Item -ItemType Directory -Force -Path "dist/01_EN/PrismaUI/views/SkyrimAdventureJournal" | Out-Null
+          New-Item -ItemType Directory -Force -Path "dist/02_KR/SKSE/Plugins" | Out-Null
+          New-Item -ItemType Directory -Force -Path "dist/02_KR/PrismaUI/views/SkyrimAdventureJournal" | Out-Null
+
+          # FOMOD metadata
+          Copy-Item "fomod/info.xml" -Destination "dist/fomod/info.xml"
+          Copy-Item "fomod/ModuleConfig.xml" -Destination "dist/fomod/ModuleConfig.xml"
+
+          # 00_Core (Universal DLL + Book HTML)
+          Copy-Item $dll.FullName -Destination "dist/00_Core/SKSE/Plugins/SkyrimAdventureJournal.dll"
+          Copy-Item "SkyrimAdventureJournal_Book.html" -Destination "dist/00_Core/SkyrimAdventureJournal_Book.html"
+          Copy-Item "SkyrimAdventureJournal_Book.html" -Destination "dist/00_Core/PrismaUI/views/SkyrimAdventureJournal/index.html"
+          Copy-Item "SkyrimAdventureJournal_Book.html" -Destination "dist/00_Core/PrismaUI/views/SkyrimAdventureJournal/SkyrimAdventureJournal_Book.html"
+
+          # 01_EN (English Language Pack)
+          Copy-Item "locales/en/SkyrimAdventureJournal.ini" -Destination "dist/01_EN/SKSE/Plugins/SkyrimAdventureJournal.ini"
+          Copy-Item "locales/en/SkyrimAdventureJournal_Strings.ini" -Destination "dist/01_EN/SKSE/Plugins/SkyrimAdventureJournal_Strings.ini"
+          Copy-Item "locales/en/locale.js" -Destination "dist/01_EN/locale.js"
+          Copy-Item "locales/en/locale.js" -Destination "dist/01_EN/PrismaUI/views/SkyrimAdventureJournal/locale.js"
+
+          # 02_KR (Korean Language Pack)
+          Copy-Item "locales/kr/SkyrimAdventureJournal.ini" -Destination "dist/02_KR/SKSE/Plugins/SkyrimAdventureJournal.ini"
+          Copy-Item "locales/kr/SkyrimAdventureJournal_Strings.ini" -Destination "dist/02_KR/SKSE/Plugins/SkyrimAdventureJournal_Strings.ini"
+          Copy-Item "locales/kr/locale.js" -Destination "dist/02_KR/locale.js"
+          Copy-Item "locales/kr/locale.js" -Destination "dist/02_KR/PrismaUI/views/SkyrimAdventureJournal/locale.js"
+
+      - name: Upload SkyrimAdventureJournal v1.1 (Hybrid FOMOD)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SkyrimAdventureJournal-v1.1-Hybrid-FOMOD
+          path: dist/
