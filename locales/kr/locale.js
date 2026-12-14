@@ -139,6 +139,7 @@ window.SAJ_LOCALE = {
 
     tabs: {
       profile: "프로필",
+      creditCard: "신용카드",
       factions: "세력 평판",
       location: "발견·일기",
       adventures: "모험 일지",
@@ -405,6 +406,127 @@ window.SAJ_LOCALE = {
         "\"스카이림을 누빈 또 한 번의 짜릿한 여정이 기록됐어! 다음 고개 너머엔 어떤 경이로운 풍경이 기다리고 있을까?\"",
       bubbleMale:
         "\"매서운 눈보라와 고대의 돌길을 지나 여정은 계속된다. 견뎌내고 이뤄낸 모든 발자취가 여기 남아 있다.\""
+    },
+
+    creditCard: {
+      tabUnissued: "미발급",
+      tabSuspended: "정지",
+      leftSectionTitle: "신용카드 현황",
+      rightSectionTitle: "상인연합 VVIP · 기부",
+      delinquencyBadge: "연체 {count}회",
+      usageLabel: "원금 한도 사용률",
+
+      alertFinalWarning: "2회차 연체 최후 유예 진행 중 — 남은 시간 {hours}시간 (미처리 시 파산 및 전 영지 현상금 부과)",
+      alertSuspended: "카드가 파산 정지 상태입니다. 카드 관리 메뉴에서 복구 수수료 {fee}를 납부하면 아이언 등급으로 재개통됩니다.",
+      alertAnnualFee: "데이드릭 14일 정기 연회비 {fee} 청구됨{discount} — 카드 관리 메뉴에서 확인",
+      alertAnnualFeeDiscount: " (14일 실적 달성 50% 할인 적용)",
+      alertDemotion: "신용 XP 하락으로 [{tier}] 등급 강등이 예정되어 있습니다. (채무 해소 시 적용)",
+
+      kpiRemaining: "잔여 결제 한도",
+      kpiOfficialSub: "원금 한도 {limit}",
+      kpiDebt: "현재 카드 대금",
+      kpiDebtSub: "원금 {principal} · 이자 {interest}",
+      kpiXp: "신용 XP",
+      kpiXpMax: "최고 등급 도달 (MAX)",
+      kpiXpNext: "다음 승급 목표 {xp} XP",
+      kpiBankruptcy: "적용 파산선",
+      kpiCycleSuspended: "파산 정지 상태",
+      kpiCycleRevolving: "리볼빙 연장 중 (파산선 350%)",
+      kpiCycleNextBill: "다음 정산서까지 {days}일",
+      kpiCycleNone: "진행 중인 청구 주기 없음",
+
+      ledgerTitle: "📜 영지별 채무 장부",
+      toggleCurrent: "현재 미납",
+      toggleLifetime: "역대 누적",
+      topSpendBadge: "🏆 최다 지출: {hold} ({amount})",
+      colHold: "영지",
+      colPrincipal: "원금",
+      colInterest: "이자",
+      colTotal: "합계",
+      rowTotal: "전체 합계",
+      emptyCurrent: "현재 미납된 영지별 채무가 없습니다.\n깨끗한 신용 장부를 유지하고 있습니다.",
+      emptyLifetime: "아직 기록된 영지별 누적 카드 지출이 없습니다.\n상점에서 카드로 결제하면 영지별 지출이 이곳에 누적됩니다.",
+
+      donationTitle: "🏛 상인연합 누적 기부 현황",
+      donationSubNext: "다음 호칭 {pct}%",
+      donationSubMax: "공식 최고 호칭",
+      donationSubLegend: "전설 각성",
+      donationTotalLabel: "누적 기부 금액",
+      donationNextLabel: "다음 호칭 목표",
+      donationNextGoal: "{rank}까지 {gold}",
+      donationMaxReached: "공식 최고 호칭 도달",
+      donationHiddenReached: "전설의 호칭 각성 완료",
+      donationHiddenHint: "✨ 오래된 금고지기들 사이에는 대군주의 왕관 너머에도, 필멸자의 상상을 초월하는 부를 바친 단 한 사람에게만 열리는 잊힌 전설이 전해집니다...",
+      donationLockedDemotion: "🔒 누적 기부금과 호칭 기록은 안전하게 보존되어 있으며, 데이드릭 등급 복귀 시 VVIP 특권이 즉시 재활성화됩니다.",
+      donationLockedTier: "✦ 데이드릭 등급에 도달하면 상인연합 누적 기부와 VVIP 특권이 개방됩니다.",
+
+      privTitle: "✨ 적용 중인 VVIP 특권",
+      privStatusActive: "활성화됨",
+      privStatusLocked: "잠김",
+      privBlessingActive: "[상인연합의 가호] 공격력 증폭 +{pct}%",
+      privShieldActive: "체력 {hp}% 미만 골드 방패: 피해 {absorb}% 흡수 (1피해 = {cost})",
+      privBountyActive: "원격 [현상금 대리 협상]: 현상금의 {pct}% 비용으로 즉시 해결",
+      privHiddenActive: "히든 특권: 상점 거래가 최상한 패시브 활성화",
+      privLockedPatron: "미해금 특권 — 데이드릭 등급 · '상인연합 후원자' 단계에서 해금",
+      privLockedEnvoy: "미해금 특권 — 데이드릭 정상 상태 · '황금 천칭의 사절' 단계에서 해금",
+
+      summaryTitle: "📊 주간 결제 · 설정 요약",
+      priorityCard: "카드 우선",
+      priorityCash: "현금 우선",
+      priorityLabel: "결제 우선순위",
+      weeklySpentLabel: "이번 주 원금 사용",
+      weeklyMidPayLabel: "이번 주 중도 상환",
+      lifetimeSpentLabel: "역대 총 카드 지출",
+      daedric14dLabel: "데이드릭 14일 연회비 할인 실적",
+
+      footerQuote: "\"상인연합은 고객님의 성실한 신용 거래와 번영을 언제나 신뢰합니다.\"",
+      waxSeal: "상인연합",
+
+      unissuedBadge: "미발급",
+      unissuedLeftTitle: "아직 신용카드를 발급받지 않았습니다",
+      unissuedLeftDesc: "스카이림 상인연합의 배달부가 곧 귀하를 찾아와 [아이언 신용카드]를 전달할 예정입니다.\n\n카드를 수령하면 이 페이지에서 현재 신용 등급, 잔여 한도, 영지별 채무 및 역대 지출 장부를 한눈에 확인할 수 있습니다.",
+      unissuedRightTitle: "상인연합 신용 기록 대기 중",
+      unissuedRightDesc: "신용카드를 발급받고 성실히 상환하여 데이드릭 등급에 도달하면 상인연합 VVIP 초대장이 발송됩니다.\n\n이후 누적 기부 호칭과 해금된 VVIP 특권 현황이 이곳에 기록됩니다.",
+
+      tiers: {
+        "tiers.iron": "아이언",
+        "tiers.steel": "스틸",
+        "tiers.glass": "글래스",
+        "tiers.gold": "골드",
+        "tiers.ebony": "에보니",
+        "tiers.daedric": "데이드릭"
+      },
+      statuses: {
+        "status.active": "정상",
+        "status.limit_frozen": "한도 소진",
+        "status.suspended": "파산 정지"
+      },
+      holds: {
+        "holds.whiterun": "화이트런",
+        "holds.haafingar": "하핀가르",
+        "holds.eastmarch": "이스트마치",
+        "holds.rift": "리프트",
+        "holds.reach": "리치",
+        "holds.falkreath": "팔크리스",
+        "holds.hjaalmarch": "얄마치",
+        "holds.pale": "페일",
+        "holds.winterhold": "윈터홀드",
+        "holds.merchant_guild": "상인연합"
+      },
+      ranks: {
+        "donation.tier_0": "(미등록 고객)",
+        "donation.tier_1": "상인연합 후원자",
+        "donation.tier_2": "상인연합 서약원",
+        "donation.tier_3": "상인연합 정회원",
+        "donation.tier_4": "상인연합 집사",
+        "donation.tier_5": "황금 천칭의 사절",
+        "donation.tier_6": "상인연합 평의원",
+        "donation.tier_7": "탐리엘 상단주",
+        "donation.tier_8": "황금 금고의 수호경",
+        "donation.tier_9": "제국 상권의 집정관",
+        "donation.tier_10": "상인연합의 대군주",
+        "donation.tier_hidden": "[황금의 화신]"
+      }
     }
   },
 /* ==================== [END OF PART 3 / 16] ==================== */
