@@ -295,6 +295,8 @@ namespace
     std::atomic<bool> g_prismaDomReady{ false };
     std::atomic<bool> g_journalOpen{ false };
     std::atomic<bool> g_pendingOpen{ false };
+    std::atomic<bool> g_isTypingInUi{ false };
+    std::atomic<bool> g_textInputAllowed{ false };
     std::atomic<std::int64_t> g_lastToggleMs{ 0 };
     std::atomic<std::int64_t> g_lastMenuSyncMs{ 0 };
     std::mutex g_hotkeyMtx;
@@ -2101,6 +2103,17 @@ struct GlobalLookupCache
             return a_cm->textEntryCount > 0;
         } else {
             return false;
+        }
+    }
+
+    template <class ControlMapT>
+    void AllowTextInputCompileSafe(ControlMapT* a_cm, bool a_allow)
+    {
+        if (!a_cm) {
+            return;
+        }
+        if constexpr (requires { a_cm->AllowTextInput(a_allow); }) {
+            a_cm->AllowTextInput(a_allow);
         }
     }
 
@@ -5458,8 +5471,49 @@ if (visibleActive) {
         return true;
     }
 
+    void OnImeEventFromWndProc(JournalPaths::ImeEventKind a_kind, const std::string& a_utf8)
+    {
+        const char* kindStr = "result";
+        switch (a_kind) {
+        case JournalPaths::ImeEventKind::CompUpdate: kindStr = "comp"; break;
+        case JournalPaths::ImeEventKind::Result:     kindStr = "result"; break;
+        case JournalPaths::ImeEventKind::CompEnd:    kindStr = "end"; break;
+        case JournalPaths::ImeEventKind::Enter:      kindStr = "enter"; break;
+        case JournalPaths::ImeEventKind::CtrlEnter:  kindStr = "ctrlEnter"; break;
+        }
+        std::string kindCopy(kindStr);
+        std::string textCopy = a_utf8;
+
+        if (auto* task = SKSE::GetTaskInterface()) {
+            task->AddTask([kindCopy, textCopy]() {
+                if (!g_journalOpen.load() || !g_prismaUI || g_journalView == 0 || !g_prismaUI->IsValid(g_journalView)) {
+                    return;
+                }
+                std::string js;
+                js.reserve(textCopy.size() + 128);
+                js += "try{if(window.SkyrimJournalBridge&&window.SkyrimJournalBridge.onImeEvent){window.SkyrimJournalBridge.onImeEvent(\"";
+                js += kindCopy;
+                js += "\",\"";
+                js += EscapeJsString(textCopy);
+                js += "\");}}catch(e){}";
+                g_prismaUI->Invoke(g_journalView, js.c_str());
+            });
+        }
+    }
+
+    void SetTypingModeMainThread(bool a_active)
+    {
+        g_isTypingInUi.store(a_active);
+        if (a_active != g_textInputAllowed.load()) {
+            AllowTextInputCompileSafe(RE::ControlMap::GetSingleton(), a_active);
+            g_textInputAllowed.store(a_active);
+        }
+        JournalPaths::SetImeTypingMode(a_active, OnImeEventFromWndProc);
+    }
+
     void CloseJournalUIMainThread()
     {
+        SetTypingModeMainThread(false);
         g_pendingOpen.store(false);
         if (g_prismaUI && g_journalView != 0 && g_prismaUI->IsValid(g_journalView)) {
             if (g_prismaUI->HasFocus(g_journalView)) {
@@ -5544,12 +5598,46 @@ if (visibleActive) {
         }
     }
 
+    void OnJSTypingModeChanged(const char* a_arg)
+    {
+        bool active = (a_arg && (a_arg[0] == '1' || a_arg[0] == 't' || a_arg[0] == 'T'));
+        if (auto* task = SKSE::GetTaskInterface()) {
+            task->AddTask([active]() {
+                if (active && !g_journalOpen.load()) {
+                    return;
+                }
+                SetTypingModeMainThread(active);
+            });
+        }
+    }
+
+    void OnJSToggleImeLang(const char*)
+    {
+        if (auto* task = SKSE::GetTaskInterface()) {
+            task->AddTask([]() {
+                if (!g_journalOpen.load()) {
+                    return;
+                }
+                bool isKo = JournalPaths::ToggleImeKoreanMode();
+                SKSE::log::info("IME language toggled -> Korean={}", isKo);
+                if (g_prismaUI && g_journalView != 0 && g_prismaUI->IsValid(g_journalView)) {
+                    std::string js = isKo
+                        ? "try{var el=document.getElementById('imeCompOut');if(el)el.textContent='IME 상태: 한글 모드 ON';}catch(e){}"
+                        : "try{var el=document.getElementById('imeCompOut');if(el)el.textContent='IME 상태: 영문 모드';}catch(e){}";
+                    g_prismaUI->Invoke(g_journalView, js.c_str());
+                }
+            });
+        }
+    }
+
     void OnJournalDomReady(PrismaView a_view)
     {
         SKSE::log::info("PrismaUI DOM ready (view={}).", a_view);
         g_prismaDomReady.store(true);
         if (g_prismaUI && g_prismaUI->IsValid(a_view)) {
             g_prismaUI->RegisterJSListener(a_view, "skyrimCloseJournal", OnJSCloseRequested);
+            g_prismaUI->RegisterJSListener(a_view, "skyrimSetTypingMode", OnJSTypingModeChanged);
+            g_prismaUI->RegisterJSListener(a_view, "skyrimToggleImeLang", OnJSToggleImeLang);
             g_prismaUI->Invoke(a_view, "if(window.SkyrimJournalBridge){window.SkyrimJournalBridge.setIngameMode(true);}");
             if (g_pendingOpen.exchange(false)) {
                 if (auto* task = SKSE::GetTaskInterface()) {
@@ -5627,6 +5715,12 @@ if (visibleActive) {
 
                 std::uint32_t scanCode = btn->GetIDCode();
                 bool isOpen = g_journalOpen.load();
+
+                if (isOpen && g_isTypingInUi.load()) {
+                    if (scanCode == 0x01 || scanCode == cfg.toggleScanCode) {
+                        break;
+                    }
+                }
 
                 if (isOpen && scanCode == 0x01) { // ESC
                     std::int64_t nowMs = GetSteadyNowMs();
