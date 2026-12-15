@@ -14,7 +14,7 @@ window.SAJ_LOCALE = {
     lang: "en",
     htmlLang: "en",
     dir: "ltr",
-    version: "1.1",
+    version: "1.2",
     localeName: "English (Global Master)",
     author: "Skyrim Adventure Journal"
   },
@@ -90,8 +90,8 @@ window.SAJ_LOCALE = {
 /* ==================== [END OF PART 1 / 14] ==================== */
 /* ==================== [START OF PART 2 / 14] ==================== */
   ui: {
-    pageTitle: "Skyrim Adventure Journal — Book v1.1",
-    toolbarTitle: "📖 Skyrim Adventure Journal v1.1",
+    pageTitle: "Skyrim Adventure Journal — Book v1.2",
+    toolbarTitle: "📖 Skyrim Adventure Journal v1.2",
     exitPreviewBtn: "Open Browser Tools (ESC)",
     missingLocaleBanner:
       "⚠️ locale.js was not found. Place locale.js in the same folder as this HTML file to restore full text and translations.",
@@ -145,6 +145,7 @@ window.SAJ_LOCALE = {
       creditCard: "Credit Card",
       factions: "Factions",
       location: "Places",
+      notes: "Notes",
       adventures: "Quests",
       rumors: "Rumors",
       achievements: "Achievements",
@@ -272,6 +273,59 @@ window.SAJ_LOCALE = {
       diaryFooterLocs: "Visited: {locs}",
       diaryFooterMore: " (+{count} more)",
       diaryFooterAuthor: "Recorded by {name}"
+    },
+
+    notes: {
+      composeTitle: "New Note",
+      editTitle: "Edit Note",
+      charCounter: "{cur} / {max}",
+      imeToggleBtn: "IME",
+      imeToggleTitle: "Toggle In-Game IME Input Mode",
+      imeStatusKo: "IME ON",
+      imeStatusEn: "EN",
+      tagDiary: "📝 Diary",
+      tagTodo: "☑ To-Do",
+      tagClue: "🔍 Clue",
+      tagShortDiary: "Diary",
+      tagShortTodo: "To-Do",
+      tagShortClue: "Clue",
+      placeholder: "Jot down clues, to-dos, or quick diary thoughts… (Up to 1,000 chars · Ctrl+Enter to save)",
+      pinCheckbox: "Pin to top",
+      saveBtn: "Save",
+      updateBtn: "Update",
+      cancelBtn: "Cancel",
+      pinnedTitle: "📌 Pinned Notes · Key To-Dos",
+      pinnedCount: "{cur} / {max} pinned",
+      pinnedEmpty: "Pin up to 5 important notes or to-dos to keep a 1-line summary right here.",
+      listTitle: "Saved Notes",
+      listCont: "Saved Notes (Cont.)",
+      listCount: "Showing {shown} / {total}",
+      filterAll: "All",
+      filterDiary: "Diary",
+      filterTodo: "To-Do",
+      filterClue: "Clue",
+      sortLatest: "Newest",
+      sortOldest: "Chronological",
+      btnPinTitle: "Pin / Unpin",
+      btnEditTitle: "Edit note",
+      btnDeleteTitle: "Delete note",
+      btnTodoTitle: "Toggle completed",
+      editedTag: "Edited",
+      emptyList: "No notes match this filter yet. Write a new note on the left page.",
+      emptyCont: "Additional notes beyond 5 per page will continue here automatically.",
+      toastPinLimit: "You can pin up to 5 notes maximum.",
+      toastEmpty: "Please enter some text before saving.",
+      toastSaved: "Note saved.",
+      toastUpdated: "Note updated.",
+      toastDeleted: "Note deleted.",
+      toastSaveFailed: "Failed to save notes file.",
+      browserLoadBtn: "📂 Load Notes",
+      browserLoadTitle: "Open {char}_notes.json from your OutputFolder",
+      browserSaveBtn: "💾 Save Notes",
+      browserSaveTitle: "Save to {char}_notes.json (direct overwrite when linked)",
+      toastBrowserLoaded: "Loaded notes from {name} ({count} notes).",
+      toastBrowserSaved: "Saved notes to {name}.",
+      notesFilename: "{char}_notes.json"
     },
 
     quests: {
@@ -2072,7 +2126,7 @@ window.SAJ_LOCALE = {
   /* ==================== [START OF PART 14 / 14] ==================== */
   /* English Demo Data (Shown in browser before loading a real *_journal_data.json) */
   sampleData: {
-    version: "1.1",
+    version: "1.2",
     journalTitle: "Ari's Skyrim Journal",
     dayLabel: "Day 18",
     gameDate: "3rd of Hearthfire, 4E 201",
