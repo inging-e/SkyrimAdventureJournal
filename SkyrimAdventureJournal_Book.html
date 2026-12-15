@@ -7098,13 +7098,15 @@ function saveEmbeddedHtml() {
 
   // Embed current window.SAJ_LOCALE so standalone HTML keeps its language even without locale.js
   if (HAS_LOCALE && window.SAJ_LOCALE) {
+    const closeScriptTag = "<" + "/script>";
+    const localeScriptTag = '<script src="locale.js">' + closeScriptTag;
     const safeLocaleJson = JSON.stringify(window.SAJ_LOCALE).replace(/<\/script/gi, "<\\/script");
-    const inlineBlock = `<!--__INLINE_LOCALE_START__-->\n<script>\nif (!window.SAJ_LOCALE) {\nwindow.SAJ_LOCALE = ${safeLocaleJson};\n}\n</script>\n<!--__INLINE_LOCALE_END__-->`;
+    const inlineBlock = `<!--__INLINE_LOCALE_START__-->\n<script>\nif (!window.SAJ_LOCALE) {\nwindow.SAJ_LOCALE = ${safeLocaleJson};\n}\n${closeScriptTag}\n<!--__INLINE_LOCALE_END__-->`;
     const localeMarkerRx = /<!--__INLINE_LOCALE_START__-->[\s\S]*?<!--__INLINE_LOCALE_END__-->/;
     if (localeMarkerRx.test(htmlStr)) {
-      htmlStr = htmlStr.replace(localeMarkerRx, inlineBlock);
-    } else if (htmlStr.includes('<script src="locale.js"></script>')) {
-      htmlStr = htmlStr.replace('<script src="locale.js"></script>', `<script src="locale.js"></script>\n${inlineBlock}`);
+      htmlStr = htmlStr.replace(localeMarkerRx, () => inlineBlock);
+    } else if (htmlStr.includes(localeScriptTag)) {
+      htmlStr = htmlStr.replace(localeScriptTag, () => `${localeScriptTag}\n${inlineBlock}`);
     }
   }
 
