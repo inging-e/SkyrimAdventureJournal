@@ -5,15 +5,18 @@
 #define NOMINMAX
 #include <Windows.h>
 #include <ShlObj.h>
+#include <imm.h>
 #include <objbase.h>
 #include <wincodec.h>
 
 #pragma comment(lib, "windowscodecs.lib")
 #pragma comment(lib, "ole32.lib")
+#pragma comment(lib, "imm32.lib")
 
 #include "Paths.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cctype>
 #include <cstring>
 #include <fstream>
@@ -1482,6 +1485,213 @@ namespace JournalPaths
             return "";
         }
         return raw;
+    }
+
+    namespace
+    {
+        HWND g_skyrimHwnd = nullptr;
+        WNDPROC g_origWndProc = nullptr;
+        HIMC g_customImc = nullptr;
+        HIMC g_prevImc = nullptr;
+        bool g_usingCustomImc = false;
+        std::atomic<bool> g_imeTypingActive{ false };
+        std::mutex g_imeCbMtx;
+        ImeEventCallback g_imeCallback;
+
+        std::string WideToUtf8Str(const std::wstring& wide)
+        {
+            if (wide.empty()) {
+                return "";
+            }
+            int needed = WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), nullptr, 0, nullptr, nullptr);
+            if (needed <= 0) {
+                return "";
+            }
+            std::string utf8(static_cast<std::size_t>(needed), '\0');
+            WideCharToMultiByte(CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), utf8.data(), needed, nullptr, nullptr);
+            return utf8;
+        }
+
+        void DispatchImeEvent(ImeEventKind kind, const std::string& utf8)
+        {
+            ImeEventCallback cb;
+            {
+                std::lock_guard<std::mutex> lock(g_imeCbMtx);
+                cb = g_imeCallback;
+            }
+            if (cb) {
+                cb(kind, utf8);
+            }
+        }
+
+        HWND FindSkyrimMainWindow()
+        {
+            DWORD curPid = GetCurrentProcessId();
+            if (HWND h = FindWindowW(L"Skyrim Special Edition", nullptr)) {
+                DWORD pid = 0;
+                GetWindowThreadProcessId(h, &pid);
+                if (pid == curPid) {
+                    return h;
+                }
+            }
+            struct EnumCtx { DWORD pid; HWND found; } ctx{ curPid, nullptr };
+            EnumWindows([](HWND hwnd, LPARAM lp) -> BOOL {
+                auto* c = reinterpret_cast<EnumCtx*>(lp);
+                DWORD pid = 0;
+                GetWindowThreadProcessId(hwnd, &pid);
+                if (pid == c->pid && IsWindowVisible(hwnd) && GetWindow(hwnd, GW_OWNER) == nullptr) {
+                    c->found = hwnd;
+                    return FALSE;
+                }
+                return TRUE;
+            }, reinterpret_cast<LPARAM>(&ctx));
+            return ctx.found;
+        }
+
+        std::string ReadImeStringUtf8(HIMC himc, DWORD index)
+        {
+            LONG bytes = ImmGetCompositionStringW(himc, index, nullptr, 0);
+            if (bytes <= 0 || bytes > 16384) {
+                return "";
+            }
+            std::wstring wstr(static_cast<std::size_t>(bytes) / sizeof(wchar_t), L'\0');
+            ImmGetCompositionStringW(himc, index, wstr.data(), static_cast<DWORD>(bytes));
+            return WideToUtf8Str(wstr);
+        }
+
+        LRESULT CALLBACK JournalImeWndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+        {
+            if (g_imeTypingActive.load()) {
+                switch (msg) {
+                case WM_IME_SETCONTEXT:
+                    lParam &= ~ISC_SHOWUICOMPOSITIONWINDOW;
+                    return DefWindowProcW(hWnd, msg, wParam, lParam);
+
+                case WM_IME_STARTCOMPOSITION:
+                    return 0;
+
+                case WM_IME_COMPOSITION:
+                {
+                    HIMC himc = ImmGetContext(hWnd);
+                    if (himc) {
+                        if (lParam & GCS_RESULTSTR) {
+                            std::string committed = ReadImeStringUtf8(himc, GCS_RESULTSTR);
+                            if (!committed.empty()) {
+                                DispatchImeEvent(ImeEventKind::Result, committed);
+                            }
+                        }
+                        if (lParam & GCS_COMPSTR) {
+                            std::string composing = ReadImeStringUtf8(himc, GCS_COMPSTR);
+                            DispatchImeEvent(ImeEventKind::CompUpdate, composing);
+                        }
+                        ImmReleaseContext(hWnd, himc);
+                    }
+                    return 0;
+                }
+
+                case WM_IME_ENDCOMPOSITION:
+                    DispatchImeEvent(ImeEventKind::CompEnd, "");
+                    return 0;
+
+                case WM_CHAR:
+                    if (wParam == '\r' || wParam == '\n') {
+                        return 0;
+                    }
+                    if (wParam >= 0x80 && IsWindowUnicode(hWnd)) {
+                        wchar_t ch = static_cast<wchar_t>(wParam);
+                        DispatchImeEvent(ImeEventKind::Result, WideToUtf8Str(std::wstring(1, ch)));
+                        return 0;
+                    }
+                    break;
+
+                case WM_KEYDOWN:
+                    if (wParam == VK_PROCESSKEY || wParam == VK_HANGUL) {
+                        return DefWindowProcW(hWnd, msg, wParam, lParam);
+                    }
+                    if (wParam == VK_RETURN) {
+                        bool ctrlDown = (GetKeyState(VK_CONTROL) & 0x8000) != 0;
+                        DispatchImeEvent(ctrlDown ? ImeEventKind::CtrlEnter : ImeEventKind::Enter, ctrlDown ? "" : "\n");
+                        return 0;
+                    }
+                    break;
+
+                case WM_KEYUP:
+                    if (wParam == VK_PROCESSKEY || wParam == VK_HANGUL || wParam == VK_RETURN) {
+                        return DefWindowProcW(hWnd, msg, wParam, lParam);
+                    }
+                    break;
+
+                default:
+                    break;
+                }
+            }
+
+            if (g_origWndProc) {
+                return CallWindowProcW(g_origWndProc, hWnd, msg, wParam, lParam);
+            }
+            return DefWindowProcW(hWnd, msg, wParam, lParam);
+        }
+    }
+
+    void SetImeTypingMode(bool enable, ImeEventCallback callback)
+    {
+        if (callback) {
+            std::lock_guard<std::mutex> lock(g_imeCbMtx);
+            g_imeCallback = std::move(callback);
+        }
+
+        if (enable) {
+            if (!g_skyrimHwnd) {
+                g_skyrimHwnd = FindSkyrimMainWindow();
+            }
+            if (g_skyrimHwnd && !g_origWndProc) {
+                g_origWndProc = reinterpret_cast<WNDPROC>(
+                    SetWindowLongPtrW(g_skyrimHwnd, GWLP_WNDPROC, reinterpret_cast<LONG_PTR>(JournalImeWndProc)));
+            }
+            if (g_skyrimHwnd) {
+                HIMC cur = ImmGetContext(g_skyrimHwnd);
+                if (!cur) {
+                    if (!g_customImc) {
+                        g_customImc = ImmCreateContext();
+                    }
+                    if (g_customImc) {
+                        g_prevImc = ImmAssociateContext(g_skyrimHwnd, g_customImc);
+                        g_usingCustomImc = true;
+                    }
+                } else {
+                    ImmReleaseContext(g_skyrimHwnd, cur);
+                }
+            }
+            g_imeTypingActive.store(true);
+        } else {
+            g_imeTypingActive.store(false);
+            if (g_skyrimHwnd && g_usingCustomImc) {
+                ImmAssociateContext(g_skyrimHwnd, g_prevImc);
+                g_usingCustomImc = false;
+            }
+        }
+    }
+
+    bool ToggleImeKoreanMode()
+    {
+        if (!g_skyrimHwnd) {
+            g_skyrimHwnd = FindSkyrimMainWindow();
+        }
+        if (!g_skyrimHwnd) {
+            return false;
+        }
+        HIMC himc = ImmGetContext(g_skyrimHwnd);
+        if (!himc) {
+            return false;
+        }
+        BOOL open = ImmGetOpenStatus(himc);
+        BOOL nextOpen = !open;
+        ImmSetOpenStatus(himc, nextOpen);
+        if (nextOpen) {
+            ImmSetConversionStatus(himc, IME_CMODE_NATIVE, IME_SMODE_NONE);
+        }
+        ImmReleaseContext(g_skyrimHwnd, himc);
+        return nextOpen != FALSE;
     }
 }
 // ==================== [END OF PART 4 / 4] ====================
