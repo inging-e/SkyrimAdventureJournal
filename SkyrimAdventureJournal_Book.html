@@ -2277,6 +2277,25 @@
 <!-- ==================== [START OF PART 4 / 10] ==================== -->
 <body>
 
+<body>
+<!-- [IME TEST START] -->
+<div id="imeTestBox" style="position:fixed;top:16px;left:16px;z-index:99999;background:#2b1e15;border:2px solid #d5b476;border-radius:8px;padding:10px;width:370px;color:#f6eedc;font-family:sans-serif;font-size:12px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+    <strong style="color:#d5b476;">🧪 WndProc 한글 IME + Enter 테스트</strong>
+    <button type="button" onmousedown="event.preventDefault()" onclick="if(window.skyrimToggleImeLang)window.skyrimToggleImeLang('');"
+      style="background:#7c2424;color:#fff2e6;border:1px solid #d5b476;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">한/영 전환</button>
+  </div>
+  <textarea id="imeTestInput" rows="4" placeholder="클릭 후 한글/엔터/,./ 입력 테스트!"
+    style="width:100%;padding:6px;font-size:13px;background:#f6eedc;color:#2d2118;border:1px solid #b99352;border-radius:4px;user-select:text;-webkit-user-select:text;"
+    onfocus="if(window.skyrimSetTypingMode)window.skyrimSetTypingMode('1');document.getElementById('imeCompOut').textContent='포커스 ON (AllowTextInput 활성)';"
+    onblur="if(window.skyrimSetTypingMode)window.skyrimSetTypingMode('0');document.getElementById('imeCompOut').textContent='포커스 OFF';"
+    oninput="document.getElementById('imeTestOut').textContent='글자수: '+this.value.length+' | 줄수: '+this.value.split('\n').length;"
+  ></textarea>
+  <div id="imeTestOut" style="margin-top:5px;color:#e8dcc8;">글자수: 0 | 줄수: 1</div>
+  <div id="imeCompOut" style="margin-top:2px;color:#a8d5a2;">IME 상태: 대기 중</div>
+</div>
+<!-- [IME TEST END] -->
+
 <button class="ingame-exit-pill" id="exitPreviewBtn" onclick="exitPreviewMode()">Open Browser Tools (ESC)</button>
 
 <!-- Missing locale.js Warning Banner -->
@@ -6205,7 +6224,80 @@ function setRealIngameMode(on) {
   applyResponsiveScale();
 }
 
+const sajImeState = { active: false, start: 0, compLen: 0 };
+
+function sajHandleImeEvent(kind, text) {
+  const el = document.activeElement;
+  if (!el || (el.tagName !== "TEXTAREA" && el.tagName !== "INPUT")) return;
+  const val = el.value || "";
+  const str = String(text ?? "");
+
+  if (kind === "comp") {
+    if (!sajImeState.active) {
+      const s = el.selectionStart ?? val.length;
+      const e = el.selectionEnd ?? val.length;
+      el.value = val.slice(0, s) + str + val.slice(e);
+      sajImeState.active = str.length > 0;
+      sajImeState.start = s;
+      sajImeState.compLen = str.length;
+      el.setSelectionRange(s + str.length, s + str.length);
+    } else {
+      const s = sajImeState.start;
+      el.value = val.slice(0, s) + str + val.slice(s + sajImeState.compLen);
+      sajImeState.compLen = str.length;
+      if (str.length === 0) sajImeState.active = false;
+      el.setSelectionRange(s + str.length, s + str.length);
+    }
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
+
+  if (kind === "result") {
+    const s = sajImeState.active ? sajImeState.start : (el.selectionStart ?? val.length);
+    const e = sajImeState.active ? (sajImeState.start + sajImeState.compLen) : (el.selectionEnd ?? val.length);
+    el.value = val.slice(0, s) + str + val.slice(e);
+    sajImeState.active = false;
+    sajImeState.compLen = 0;
+    el.setSelectionRange(s + str.length, s + str.length);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    return;
+  }
+
+  if (kind === "end") {
+    if (sajImeState.active) {
+      const s = sajImeState.start;
+      el.value = val.slice(0, s) + val.slice(s + sajImeState.compLen);
+      sajImeState.active = false;
+      sajImeState.compLen = 0;
+      el.setSelectionRange(s, s);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    return;
+  }
+
+  if (kind === "enter") {
+    if (sajImeState.active) {
+      sajImeState.active = false;
+      sajImeState.compLen = 0;
+    }
+    const s = el.selectionStart ?? val.length;
+    const e = el.selectionEnd ?? val.length;
+    el.value = val.slice(0, s) + "\n" + val.slice(e);
+    el.setSelectionRange(s + 1, s + 1);
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+}
+
 window.addEventListener("keydown", (e) => {
+  const activeEl = document.activeElement;
+  const isTyping = activeEl && (activeEl.tagName === "TEXTAREA" || activeEl.tagName === "INPUT");
+  if (isTyping) {
+    if (e.key === "Escape") {
+      activeEl.blur();
+    }
+    return;
+  }
+
   const posterOpen = document.getElementById("posterModal").classList.contains("open");
   if (e.key === "Escape") {
     if (posterOpen) {
@@ -6233,6 +6325,7 @@ window.addEventListener("keydown", (e) => {
 window.SkyrimJournalBridge = {
   setIngameMode: (flag) => setRealIngameMode(Boolean(flag)),
   loadFromGameJson: (jsonString, aiOverlayString) => loadJsonText(jsonString, "InGame", aiOverlayString || ""),
+  onImeEvent: (kind, text) => sajHandleImeEvent(kind, text),
   nextPage: () => goSpread(1),
   prevPage: () => goSpread(-1),
   jumpToSection: (key) => {
