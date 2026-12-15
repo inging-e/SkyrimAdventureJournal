@@ -111,20 +111,50 @@ jobs:
           Copy-Item "SkyrimAdventureJournal_Book.html" -Destination "dist/00_Core/PrismaUI/views/SkyrimAdventureJournal/index.html"
           Copy-Item "SkyrimAdventureJournal_Book.html" -Destination "dist/00_Core/PrismaUI/views/SkyrimAdventureJournal/SkyrimAdventureJournal_Book.html"
 
-          # 01_EN (English Language Pack)
+          # Helper: bake locale.js as standalone fallback into browser Book HTML
+          $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+          $workRoot = (Get-Location).Path
+          $baseHtml = [System.IO.File]::ReadAllText((Join-Path $workRoot "SkyrimAdventureJournal_Book.html"), $utf8NoBom)
+
+          function Write-InlinedBookHtml {
+            param(
+              [string]$LocalePath,
+              [string]$DestRelPath
+            )
+            $localeJs = [System.IO.File]::ReadAllText((Join-Path $workRoot $LocalePath), $utf8NoBom)
+            $safeLocaleJs = $localeJs -replace '(?i)</script', '<\/script'
+            $inlineBlock = "<!--__INLINE_LOCALE_START__-->`n<script>`nif (!window.SAJ_LOCALE) {`n$safeLocaleJs`n}`n</script>`n<!--__INLINE_LOCALE_END__-->"
+
+            $marker = "<!--__INLINE_LOCALE_START__--><!--__INLINE_LOCALE_END__-->"
+            if ($baseHtml.Contains($marker)) {
+              $outHtml = $baseHtml.Replace($marker, $inlineBlock)
+            } elseif ($baseHtml.Contains('<script src="locale.js"></script>')) {
+              $outHtml = $baseHtml.Replace('<script src="locale.js"></script>', "<script src=`"locale.js`"></script>`n$inlineBlock")
+            } else {
+              Write-Error "Could not locate locale script anchor in SkyrimAdventureJournal_Book.html"
+              exit 1
+            }
+            [System.IO.File]::WriteAllText((Join-Path $workRoot $DestRelPath), $outHtml, $utf8NoBom)
+          }
+
+          # 01_EN (English Language Pack + Standalone Inlined Book HTML)
           Copy-Item "locales/en/SkyrimAdventureJournal.ini" -Destination "dist/01_EN/SKSE/Plugins/SkyrimAdventureJournal.ini"
           Copy-Item "locales/en/SkyrimAdventureJournal_Strings.ini" -Destination "dist/01_EN/SKSE/Plugins/SkyrimAdventureJournal_Strings.ini"
           Copy-Item "locales/en/locale.js" -Destination "dist/01_EN/locale.js"
           Copy-Item "locales/en/locale.js" -Destination "dist/01_EN/PrismaUI/views/SkyrimAdventureJournal/locale.js"
+          Write-InlinedBookHtml "locales/en/locale.js" "dist/01_EN/SkyrimAdventureJournal_Book.html"
+          Write-InlinedBookHtml "locales/en/locale.js" "dist/01_EN/PrismaUI/views/SkyrimAdventureJournal/SkyrimAdventureJournal_Book.html"
 
-          # 02_KR (Korean Language Pack)
+          # 02_KR (Korean Language Pack + Standalone Inlined Book HTML)
           Copy-Item "locales/kr/SkyrimAdventureJournal.ini" -Destination "dist/02_KR/SKSE/Plugins/SkyrimAdventureJournal.ini"
           Copy-Item "locales/kr/SkyrimAdventureJournal_Strings.ini" -Destination "dist/02_KR/SKSE/Plugins/SkyrimAdventureJournal_Strings.ini"
           Copy-Item "locales/kr/locale.js" -Destination "dist/02_KR/locale.js"
           Copy-Item "locales/kr/locale.js" -Destination "dist/02_KR/PrismaUI/views/SkyrimAdventureJournal/locale.js"
+          Write-InlinedBookHtml "locales/kr/locale.js" "dist/02_KR/SkyrimAdventureJournal_Book.html"
+          Write-InlinedBookHtml "locales/kr/locale.js" "dist/02_KR/PrismaUI/views/SkyrimAdventureJournal/SkyrimAdventureJournal_Book.html"
 
-      - name: Upload SkyrimAdventureJournal v1.1 (Hybrid FOMOD)
+      - name: Upload SkyrimAdventureJournal v1.2 (Hybrid FOMOD)
         uses: actions/upload-artifact@v4
         with:
-          name: SkyrimAdventureJournal-v1.1-Hybrid-FOMOD
+          name: SkyrimAdventureJournal-v1.2-Hybrid-FOMOD
           path: dist/
