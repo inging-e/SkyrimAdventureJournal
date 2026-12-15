@@ -13,7 +13,7 @@ window.SAJ_LOCALE = {
     lang: "ko",
     htmlLang: "ko",
     dir: "ltr",
-    version: "1.1",
+    version: "1.2",
     localeName: "한국어 (Korean)",
     author: "Skyrim Adventure Journal"
   },
@@ -87,8 +87,8 @@ window.SAJ_LOCALE = {
 /* ==================== [END OF PART 1 / 16] ==================== */
 /* ==================== [START OF PART 2 / 16] ==================== */
   ui: {
-    pageTitle: "스카이림 모험 일지 — Book v1.1",
-    toolbarTitle: "📖 스카이림 모험 일지 v1.1",
+    pageTitle: "스카이림 모험 일지 — Book v1.2",
+    toolbarTitle: "📖 스카이림 모험 일지 v1.2",
     exitPreviewBtn: "브라우저 도구 열기 (ESC)",
     missingLocaleBanner:
       "⚠️ locale.js 파일을 찾을 수 없습니다. 이 HTML 파일과 같은 폴더에 locale.js를 두어야 정상적으로 표시됩니다.",
@@ -142,6 +142,7 @@ window.SAJ_LOCALE = {
       creditCard: "신용카드",
       factions: "세력 평판",
       location: "발견·일기",
+      notes: "메모",
       adventures: "모험 일지",
       rumors: "소문·분기",
       achievements: "전설 업적",
@@ -270,6 +271,59 @@ window.SAJ_LOCALE = {
       diaryFooterLocs: "방문: {locs}",
       diaryFooterMore: " 외 {count}곳",
       diaryFooterAuthor: "기록자: {name}"
+    },
+
+    notes: {
+      composeTitle: "새 메모 작성",
+      editTitle: "메모 수정",
+      charCounter: "{cur} / {max}자",
+      imeToggleBtn: "한/영",
+      imeToggleTitle: "인게임 한글/영문 입력 모드 전환",
+      imeStatusKo: "한글",
+      imeStatusEn: "영문",
+      tagDiary: "📝 일기",
+      tagTodo: "☑ 할 일",
+      tagClue: "🔍 단서",
+      tagShortDiary: "일기",
+      tagShortTodo: "할 일",
+      tagShortClue: "단서",
+      placeholder: "여정의 단서, 할 일, 짧은 일기를 남겨 보세요… (최대 1,000자 · Ctrl+Enter 저장)",
+      pinCheckbox: "상단 고정",
+      saveBtn: "저장",
+      updateBtn: "수정 완료",
+      cancelBtn: "취소",
+      pinnedTitle: "📌 고정된 메모 · 핵심 할 일",
+      pinnedCount: "{cur} / {max} 고정됨",
+      pinnedEmpty: "중요한 메모나 할 일을 📌 고정하면 이곳에 최대 5개까지 1줄 요약으로 표시됩니다.",
+      listTitle: "기록된 메모",
+      listCont: "기록된 메모 (계속)",
+      listCount: "표시 {shown} / 전체 {total}건",
+      filterAll: "전체",
+      filterDiary: "일기",
+      filterTodo: "할 일",
+      filterClue: "단서",
+      sortLatest: "최신순",
+      sortOldest: "시간순",
+      btnPinTitle: "상단 고정 / 해제",
+      btnEditTitle: "메모 수정",
+      btnDeleteTitle: "메모 삭제",
+      btnTodoTitle: "할 일 완료 표시 전환",
+      editedTag: "수정됨",
+      emptyList: "이 조건에 해당하는 메모가 없습니다. 왼쪽 페이지에서 새 메모를 작성해 보세요.",
+      emptyCont: "메모가 6개 이상 쌓이면 다음 펼침면으로 자동 이어집니다.",
+      toastPinLimit: "고정 메모는 최대 5개까지만 설정할 수 있습니다.",
+      toastEmpty: "메모 내용을 입력해 주세요.",
+      toastSaved: "메모가 저장되었습니다.",
+      toastUpdated: "메모가 수정되었습니다.",
+      toastDeleted: "메모가 삭제되었습니다.",
+      toastSaveFailed: "메모 파일 저장에 실패했습니다.",
+      browserLoadBtn: "📂 메모 열기",
+      browserLoadTitle: "출력 폴더의 {char}_notes.json 파일 불러오기",
+      browserSaveBtn: "💾 메모 저장",
+      browserSaveTitle: "{char}_notes.json 파일에 저장 (지원 브라우저에서는 원본 덮어쓰기)",
+      toastBrowserLoaded: "메모 파일({name})을 불러왔습니다 ({count}건).",
+      toastBrowserSaved: "메모 파일({name})에 저장했습니다.",
+      notesFilename: "{char}_notes.json"
     },
 
     quests: {
@@ -2074,7 +2128,7 @@ window.SAJ_LOCALE = {
 /* ==================== [START OF PART 16 / 16] ==================== */
   /* 한국어 데모 데이터 (실제 *_journal_data.json을 불러오기 전 브라우저 기본 미리보기용) */
   sampleData: {
-    version: "1.1",
+    version: "1.2",
     journalTitle: "아리의 스카이림 모험 일지",
     dayLabel: "여정 18일차",
     gameDate: "4E 201년 난로불의 달 3일",
