@@ -6,8 +6,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Skyrim Adventure Journal — Book v1.1</title>
+<title>Skyrim Adventure Journal — Book v1.2</title>
 <script src="locale.js"></script>
+<!--__INLINE_LOCALE_START__--><!--__INLINE_LOCALE_END__-->
 
 <style>
   :root {
@@ -212,9 +213,9 @@
     border: 1px solid #6b5031;
     border-bottom: none;
     border-radius: 8px 8px 0 0;
-    padding: 6.5px 10px 5.5px;
+    padding: 6.5px 8.5px 5.5px;
     font-family: var(--font-sans);
-    font-size: 11.2px;
+    font-size: 10.8px;
     font-weight: 700;
     line-height: 1.2;
     white-space: nowrap;
@@ -2271,6 +2272,390 @@
     max-width: 390px;
     white-space: pre-line;
   }
+
+  /* ================= Player Notes Tab (Parchment Accordion + Pinned 5) ================= */
+  .note-compose-box {
+    background: rgba(252, 247, 236, 0.88);
+    border: 1px solid rgba(154, 124, 82, 0.48);
+    border-left: 4px solid var(--accent-crimson);
+    border-radius: 7px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .note-compose-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .note-tag-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .note-tag-btn {
+    background: rgba(235, 221, 194, 0.72);
+    color: var(--ink-sub);
+    border: 1px solid rgba(154, 124, 82, 0.48);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .note-tag-btn:hover { background: #efe0be; color: var(--ink-main); }
+  .note-tag-btn.active { background: #3b2a1d; color: #f8ecd5; border-color: #3b2a1d; }
+  .note-tag-btn.active.t-todo { background: #264924; border-color: #264924; }
+  .note-tag-btn.active.t-clue { background: #2c4356; border-color: #2c4356; }
+
+  .note-compose-tools {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .note-ime-btn {
+    background: #7c2424;
+    color: #fff2e6;
+    border: 1px solid #b99352;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-family: var(--font-sans);
+    font-size: 9.6px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.3;
+  }
+  .note-ime-btn:hover { background: #962d2d; }
+  .note-counter {
+    font-family: var(--font-sans);
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .note-counter.near-max { color: var(--accent-crimson); }
+
+  .note-textarea {
+    width: 100%;
+    height: 158px;
+    resize: none;
+    background: #fbf5e6;
+    color: var(--ink-main);
+    border: 1px solid rgba(154, 124, 82, 0.58);
+    border-radius: 5px;
+    padding: 8px 10px;
+    font-family: var(--font-serif);
+    font-size: 13.4px;
+    line-height: 1.5;
+    outline: none;
+    user-select: text;
+    -webkit-user-select: text;
+    overflow-y: auto;
+  }
+  .note-textarea:focus {
+    border-color: var(--accent-crimson);
+    background: #fffaf0;
+    box-shadow: 0 0 0 2px rgba(139, 38, 38, 0.14);
+  }
+
+  .note-compose-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .note-pin-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-sans);
+    font-size: 10.4px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    cursor: pointer;
+    user-select: none;
+  }
+  .note-pin-check input { accent-color: #8b2626; cursor: pointer; }
+  .note-action-btns {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .note-btn {
+    background: #3b2a1d;
+    color: #f8ecd5;
+    border: 1px solid #8c6a3b;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--font-sans);
+    font-size: 10.4px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.25;
+  }
+  .note-btn:hover { background: #523b29; }
+  .note-btn.primary { background: #7c2424; border-color: #a63232; color: #fff2e6; }
+  .note-btn.primary:hover { background: #962d2d; }
+  .note-btn.subtle {
+    background: rgba(235, 221, 194, 0.85);
+    color: var(--ink-sub);
+    border-color: rgba(154, 124, 82, 0.55);
+  }
+  .note-btn.subtle:hover { background: #ead7b1; color: var(--ink-main); }
+
+  .note-inline-toast {
+    min-height: 18px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.3;
+    border-radius: 4px;
+    padding: 0;
+    transition: opacity 0.15s;
+  }
+  .note-inline-toast.show-warn {
+    background: rgba(156, 36, 36, 0.12);
+    border: 1px solid rgba(156, 36, 36, 0.45);
+    color: #781c1c;
+    padding: 3.5px 8px;
+  }
+  .note-inline-toast.show-ok {
+    background: rgba(60, 112, 56, 0.13);
+    border: 1px solid rgba(60, 112, 56, 0.42);
+    color: #244a24;
+    padding: 3.5px 8px;
+  }
+
+  /* Pinned 5 Panel (Left Bottom, No Scroll) */
+  .note-pinned-panel {
+    margin-top: 9px;
+    flex: 1;
+    min-height: 0;
+    background: rgba(246, 237, 219, 0.84);
+    border: 1px solid rgba(154, 124, 82, 0.46);
+    border-radius: 7px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .note-pinned-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-bottom: 5px;
+    border-bottom: 1px dashed rgba(126, 100, 68, 0.35);
+    flex-shrink: 0;
+  }
+  .note-pinned-title {
+    font-family: var(--font-sans);
+    font-size: 10.6px;
+    font-weight: 700;
+    color: var(--ink-sub);
+  }
+  .note-pinned-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .note-pinned-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    background: rgba(255, 250, 238, 0.9);
+    border: 1px solid rgba(185, 147, 82, 0.52);
+    border-left: 3px solid #b67d1b;
+    border-radius: 5px;
+    cursor: pointer;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+  .note-pinned-row:hover { background: #fff6e0; border-color: #a67428; }
+  .note-pinned-row.is-done { opacity: 0.68; }
+  .note-pinned-row.is-done .note-pinned-summary { text-decoration: line-through; color: var(--ink-muted); }
+  .note-pinned-summary {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-serif);
+    font-size: 12.6px;
+    font-weight: 600;
+    color: var(--ink-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .note-pinned-date {
+    font-family: var(--font-sans);
+    font-size: 9px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .note-pinned-empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px;
+    font-family: var(--font-serif);
+    font-size: 12.2px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+    border: 1px dashed rgba(154, 124, 82, 0.45);
+    border-radius: 5px;
+  }
+
+  /* Note Tag Badges & Right Page Accordion List */
+  .note-tag-pill {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1.5px 5.5px;
+    border-radius: 3px;
+    line-height: 1.25;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .note-tag-pill.diary { background: #ead3a8; color: #5b3b09; border: 1px solid #c5a264; }
+  .note-tag-pill.todo  { background: #cde0cb; color: #244a24; border: 1px solid #96b893; }
+  .note-tag-pill.clue  { background: #cddae6; color: #203d59; border: 1px solid #95aec4; }
+
+  .note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .note-card {
+    background: rgba(252, 247, 236, 0.86);
+    border: 1px solid rgba(154, 124, 82, 0.44);
+    border-left: 3.5px solid #8c6a3b;
+    border-radius: 6px;
+    padding: 7px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.12s, border-color 0.12s;
+  }
+  .note-card:hover { background: rgba(255, 250, 238, 0.96); }
+  .note-card.is-pinned {
+    border-left-color: #b67d1b;
+    background: rgba(255, 249, 232, 0.94);
+  }
+  .note-card.expanded {
+    border-color: rgba(139, 38, 38, 0.55);
+    border-left-color: var(--accent-crimson);
+    background: #fdf8ec;
+    box-shadow: 0 2px 8px rgba(56, 38, 22, 0.12);
+  }
+  .note-card.is-done { opacity: 0.74; }
+  .note-card.is-done .note-card-body { text-decoration: line-through; color: var(--ink-muted); }
+
+  .note-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+  }
+  .note-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+  }
+  .note-card-stamp {
+    font-family: var(--font-sans);
+    font-size: 9.4px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .note-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .note-icon-btn {
+    border: 1px solid rgba(154, 124, 82, 0.46);
+    background: rgba(235, 221, 194, 0.75);
+    color: var(--ink-sub);
+    border-radius: 4px;
+    padding: 1.5px 5px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  .note-icon-btn:hover { background: #3b2a1d; color: #f8ecd5; border-color: #3b2a1d; }
+  .note-icon-btn.active-pin { background: #e8cfa0; color: #5b3b09; border-color: #b67d1b; }
+  .note-icon-btn.active-done { background: #cde0cb; color: #244a24; border-color: #6a9c67; }
+  .note-icon-btn.danger:hover,
+  .note-icon-btn.confirm-del { background: #8b2626; color: #fff2e6; border-color: #8b2626; }
+
+  .note-card-body {
+    font-family: var(--font-serif);
+    font-size: 12.8px;
+    color: var(--ink-main);
+    line-height: 1.44;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .note-card.expanded .note-card-body {
+    display: block;
+    -webkit-line-clamp: unset;
+    white-space: pre-wrap;
+    max-height: 175px;
+    overflow-y: auto;
+    padding-right: 5px;
+    padding-top: 3px;
+    border-top: 1px dashed rgba(126, 100, 68, 0.3);
+  }
+  /* Thin Parchment Scrollbar (Textarea & Expanded Accordion Only) */
+  .note-textarea::-webkit-scrollbar,
+  .note-card.expanded .note-card-body::-webkit-scrollbar {
+    width: 6px;
+  }
+  .note-textarea::-webkit-scrollbar-track,
+  .note-card.expanded .note-card-body::-webkit-scrollbar-track {
+    background: rgba(154, 124, 82, 0.14);
+    border-radius: 4px;
+  }
+  .note-textarea::-webkit-scrollbar-thumb,
+  .note-card.expanded .note-card-body::-webkit-scrollbar-thumb {
+    background: rgba(126, 94, 58, 0.55);
+    border-radius: 4px;
+  }
+  .note-textarea::-webkit-scrollbar-thumb:hover,
+  .note-card.expanded .note-card-body::-webkit-scrollbar-thumb:hover {
+    background: rgba(126, 94, 58, 0.8);
+  }
 </style>
 </head>
 <!-- ==================== [END OF PART 3 / 10] ==================== -->
@@ -2278,35 +2663,14 @@
 <body>
 
 <body>
-<!-- [IME TEST START] -->
-<div id="imeTestBox" style="position:fixed;top:16px;left:16px;z-index:99999;background:#2b1e15;border:2px solid #d5b476;border-radius:8px;padding:10px;width:370px;color:#f6eedc;font-family:sans-serif;font-size:12px;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-    <strong style="color:#d5b476;">🧪 WndProc 한글 IME + Enter 테스트</strong>
-    <button type="button" onmousedown="event.preventDefault()" onclick="if(window.skyrimToggleImeLang)window.skyrimToggleImeLang('');"
-      style="background:#7c2424;color:#fff2e6;border:1px solid #d5b476;border-radius:4px;padding:2px 8px;font-size:11px;cursor:pointer;">한/영 전환</button>
-  </div>
-  <textarea id="imeTestInput" rows="4" placeholder="클릭 후 한글/엔터/,./ 입력 테스트!"
-    style="width:100%;padding:6px;font-size:13px;background:#f6eedc;color:#2d2118;border:1px solid #b99352;border-radius:4px;user-select:text;-webkit-user-select:text;"
-    onfocus="if(window.skyrimSetTypingMode)window.skyrimSetTypingMode('1');document.getElementById('imeCompOut').textContent='포커스 ON (AllowTextInput 활성)';"
-    onblur="if(window.skyrimSetTypingMode)window.skyrimSetTypingMode('0');document.getElementById('imeCompOut').textContent='포커스 OFF';"
-    oninput="document.getElementById('imeTestOut').textContent='글자수: '+this.value.length+' | 줄수: '+this.value.split('\n').length;"
-  ></textarea>
-  <div id="imeTestOut" style="margin-top:5px;color:#e8dcc8;">글자수: 0 | 줄수: 1</div>
-  <div id="imeCompOut" style="margin-top:2px;color:#a8d5a2;">IME 상태: 대기 중</div>
-</div>
-<!-- [IME TEST END] -->
+<body>
+<input type="file" id="notesFileInput" accept=".json" style="display:none" />
 
 <button class="ingame-exit-pill" id="exitPreviewBtn" onclick="exitPreviewMode()">Open Browser Tools (ESC)</button>
-
-<!-- Missing locale.js Warning Banner -->
-<div class="locale-missing-banner" id="localeMissingBanner">
-  ⚠️ locale.js was not found. Place locale.js in the same folder as this HTML file to restore full text and translations.
-</div>
-
-<!-- Top Browser Toolbar -->
+...
 <div class="top-toolbar">
   <div class="toolbar-group">
-    <span class="toolbar-title" id="toolbarTitle">📖 Skyrim Adventure Journal v1.1</span>
+    <span class="toolbar-title" id="toolbarTitle">📖 Skyrim Adventure Journal v1.2</span>
     <label class="btn" id="btnLoadJson" title="Load *_journal_data.json exported by the SKSE plugin or an AI JSON overlay">
       <span id="lblLoadJson">📂 Load JSON</span>
       <input type="file" id="jsonFileInput" accept=".json,.txt" style="display:none" />
@@ -2383,6 +2747,7 @@ const EMBEDDED_PORTRAIT_DATA = "";
 const STORAGE_PORTRAIT_KEY = "saj_global_portrait_v1";
 const STORAGE_MANUAL_ACH_KEY = "saj_global_manual_ach_v1";
 const STORAGE_HIDDEN_FACTIONS_KEY = "saj_global_hidden_factions_v1";
+const STORAGE_NOTES_KEY = "saj_global_notes_v1";
 
 /* =========================================================================
    1. Locale Engine (window.SAJ_LOCALE) + Order-Independent Placeholder Formatter
@@ -2439,7 +2804,7 @@ function applyLocaleChrome() {
   if (fonts.serif) rootStyle.setProperty("--font-serif", fonts.serif);
   if (fonts.sans) rootStyle.setProperty("--font-sans", fonts.sans);
 
-  document.title = t("ui.pageTitle", "Skyrim Adventure Journal — Book v1.1");
+  document.title = t("ui.pageTitle", "Skyrim Adventure Journal — Book v1.2");
 
   const setTxt = (id, path, fb) => {
     const el = document.getElementById(id);
@@ -2451,7 +2816,7 @@ function applyLocaleChrome() {
   };
 
   setTxt("exitPreviewBtn", "ui.exitPreviewBtn", "Open Browser Tools (ESC)");
-  setTxt("toolbarTitle", "ui.toolbarTitle", "📖 Skyrim Adventure Journal v1.1");
+  setTxt("toolbarTitle", "ui.toolbarTitle", "📖 Skyrim Adventure Journal v1.2");
   setTxt("lblLoadJson", "ui.toolbar.loadJson", "📂 Load JSON");
   setAttr("btnLoadJson", "title", "ui.toolbar.loadJsonTitle", "Load *_journal_data.json or AI overlay");
   setTxt("lblLoadPortrait", "ui.toolbar.loadPortrait", "🖼️ Set Portrait");
@@ -3922,6 +4287,21 @@ let chronSort = "latest";    // latest | oldest
 let creditCardLedgerMode = "current"; // current | lifetime
 let isRealIngame = false;
 
+const NOTE_MAX_LEN = 1000;
+const NOTE_PIN_LIMIT = 5;
+let playerNotes = [];
+let noteFilter = "all";      // all | diary | todo | clue
+let noteSort = "latest";     // latest | oldest
+let expandedNoteId = null;
+let editingNoteId = null;
+let confirmDeleteNoteId = null;
+let confirmDeleteTimer = null;
+let noteDraft = { tag: "diary", text: "", pinned: false };
+let noteToastState = { msg: "", type: "" };
+let noteToastTimer = null;
+let notesFileHandle = null;
+let imeKoreanActive = false;
+
 (function initSavedPortrait() {
   if (!customPortraitUrl) {
     try {
@@ -4316,6 +4696,520 @@ function buildChronicleRowHtml(item) {
         <span class="chronicle-title">${esc(item.title)}</span>${cleanDetail ? `<span class="chronicle-sep">·</span><span class="chronicle-detail">${cleanDetail}</span>` : ""}
       </div>
     </div>`;
+}
+
+/* =========================================================================
+   10B. Player Notes Engine ({CharacterName}_notes.json + Browser Sync)
+   ========================================================================= */
+function getNotesCharKey(data) {
+  return sanitizeName(data?.character?.name || "Dovahkiin");
+}
+
+function normalizeNotesList(raw) {
+  let arr = [];
+  if (Array.isArray(raw)) arr = raw;
+  else if (raw && Array.isArray(raw.notes)) arr = raw.notes;
+  const out = [];
+  let pinCount = 0;
+  for (let i = 0; i < arr.length; i++) {
+    const it = arr[i];
+    if (!it || typeof it !== "object") continue;
+    const text = String(it.text || "").replace(/\r\n/g, "\n").slice(0, NOTE_MAX_LEN);
+    if (!text.trim()) continue;
+    const tag = (it.tag === "todo" || it.tag === "clue") ? it.tag : "diary";
+    let pinned = Boolean(it.pinned);
+    if (pinned) {
+      if (pinCount < NOTE_PIN_LIMIT) pinCount++;
+      else pinned = false;
+    }
+    const createdAt = Number(it.createdAt) || (Date.now() + i);
+    out.push({
+      id: String(it.id || `n_${createdAt}_${i}`),
+      tag,
+      text,
+      pinned,
+      done: tag === "todo" ? Boolean(it.done) : false,
+      gameDate: String(it.gameDate || ""),
+      location: String(it.location || ""),
+      createdAt,
+      updatedAt: Number(it.updatedAt) || createdAt
+    });
+  }
+  return out;
+}
+
+function loadNotesFromLocalStorage(data) {
+  try {
+    const raw = localStorage.getItem(STORAGE_NOTES_KEY);
+    if (!raw) return [];
+    const map = JSON.parse(raw);
+    const key = getNotesCharKey(data);
+    return normalizeNotesList(map?.[key] || []);
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveNotesToLocalStorage(data, notesArr) {
+  try {
+    const raw = localStorage.getItem(STORAGE_NOTES_KEY);
+    const map = raw ? JSON.parse(raw) : {};
+    map[getNotesCharKey(data)] = notesArr;
+    localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(map));
+  } catch (e) { /* ignore quota */ }
+}
+
+function buildNotesPayloadObj() {
+  return {
+    version: "1.2",
+    character: currentData?.character?.name || "Dovahkiin",
+    updatedAt: new Date().toISOString(),
+    notes: playerNotes
+  };
+}
+
+function persistNotes(successToastKey) {
+  if (isRealIngame) {
+    if (typeof window.skyrimSaveNotes === "function") {
+      try {
+        window.skyrimSaveNotes(JSON.stringify(buildNotesPayloadObj()));
+      } catch (err) {
+        console.error("skyrimSaveNotes failed:", err);
+        showNoteToast(t("ui.notes.toastSaveFailed", "Failed to save notes file."), "warn");
+        return;
+      }
+    }
+    if (successToastKey) {
+      showNoteToast(t(successToastKey, "Note saved."), "ok");
+    }
+  } else {
+    saveNotesToLocalStorage(currentData, playerNotes);
+    if (notesFileHandle) {
+      writeNotesToLinkedHandle().catch(err => console.warn("Auto-write linked notes file failed:", err));
+    }
+    if (successToastKey) {
+      showNoteToast(t(successToastKey, "Note saved."), "ok");
+    }
+  }
+}
+
+function showNoteToast(msg, type = "ok") {
+  noteToastState = { msg, type };
+  clearTimeout(noteToastTimer);
+  const el = document.getElementById("noteInlineToast");
+  if (el) {
+    el.textContent = msg;
+    el.className = "note-inline-toast " + (type === "warn" ? "show-warn" : "show-ok");
+  }
+  noteToastTimer = setTimeout(() => {
+    noteToastState = { msg: "", type: "" };
+    const tEl = document.getElementById("noteInlineToast");
+    if (tEl) {
+      tEl.textContent = "";
+      tEl.className = "note-inline-toast";
+    }
+  }, 3200);
+}
+
+function syncNoteDraftFromDom() {
+  const ta = document.getElementById("noteTextarea");
+  if (ta) noteDraft.text = ta.value.slice(0, NOTE_MAX_LEN);
+  const pinEl = document.getElementById("notePinCheckbox");
+  if (pinEl) noteDraft.pinned = Boolean(pinEl.checked);
+}
+
+function notifyTypingMode(active) {
+  if (!isRealIngame) return;
+  if (typeof window.skyrimSetTypingMode === "function") {
+    try { window.skyrimSetTypingMode(active ? "1" : "0"); } catch (e) { console.error(e); }
+  }
+}
+
+function setNoteDraftTag(tag) {
+  syncNoteDraftFromDom();
+  noteDraft.tag = (tag === "todo" || tag === "clue") ? tag : "diary";
+  rebuildBook(true);
+}
+
+function onNoteTextareaInput(el) {
+  if (!el) return;
+  if (el.value.length > NOTE_MAX_LEN) {
+    const pos = Math.min(el.selectionStart ?? NOTE_MAX_LEN, NOTE_MAX_LEN);
+    el.value = el.value.slice(0, NOTE_MAX_LEN);
+    try { el.setSelectionRange(pos, pos); } catch (e) {}
+  }
+  noteDraft.text = el.value;
+  const cntEl = document.getElementById("noteCharCounter");
+  if (cntEl) {
+    cntEl.textContent = t("ui.notes.charCounter", { cur: el.value.length, max: NOTE_MAX_LEN }, "{cur} / {max}");
+    cntEl.classList.toggle("near-max", el.value.length >= NOTE_MAX_LEN - 50);
+  }
+}
+
+function onNotePinCheckboxChange(el) {
+  noteDraft.pinned = Boolean(el?.checked);
+}
+
+function triggerImeLangToggle() {
+  if (typeof window.skyrimToggleImeLang === "function") {
+    try { window.skyrimToggleImeLang(""); } catch (e) { console.error(e); }
+  }
+}
+
+function updateImeLangUi(isKo) {
+  imeKoreanActive = Boolean(isKo);
+  const btn = document.getElementById("noteImeToggleBtn");
+  if (btn) {
+    const modeTxt = imeKoreanActive
+      ? t("ui.notes.imeStatusKo", "한글")
+      : t("ui.notes.imeStatusEn", "EN");
+    btn.textContent = `${t("ui.notes.imeToggleBtn", "한/영")} (${modeTxt})`;
+  }
+}
+
+function getPinnedNotes() {
+  return playerNotes.filter(n => n.pinned);
+}
+
+function saveCurrentNote() {
+  syncNoteDraftFromDom();
+  const text = noteDraft.text.replace(/\r\n/g, "\n").slice(0, NOTE_MAX_LEN);
+  if (!text.trim()) {
+    showNoteToast(t("ui.notes.toastEmpty", "Please enter some text before saving."), "warn");
+    return;
+  }
+
+  const wantPin = Boolean(noteDraft.pinned);
+  const now = Date.now();
+
+  if (editingNoteId) {
+    const target = playerNotes.find(n => n.id === editingNoteId);
+    if (!target) {
+      editingNoteId = null;
+    } else {
+      if (wantPin && !target.pinned && getPinnedNotes().length >= NOTE_PIN_LIMIT) {
+        showNoteToast(t("ui.notes.toastPinLimit", "You can pin up to 5 notes maximum."), "warn");
+        return;
+      }
+      target.tag = noteDraft.tag;
+      target.text = text;
+      target.pinned = wantPin;
+      if (target.tag !== "todo") target.done = false;
+      target.updatedAt = now;
+      editingNoteId = null;
+      noteDraft = { tag: "diary", text: "", pinned: false };
+      expandedNoteId = target.id;
+      notifyTypingMode(false);
+      persistNotes("ui.notes.toastUpdated");
+      rebuildBook(true);
+      return;
+    }
+  }
+
+  if (wantPin && getPinnedNotes().length >= NOTE_PIN_LIMIT) {
+    showNoteToast(t("ui.notes.toastPinLimit", "You can pin up to 5 notes maximum."), "warn");
+    return;
+  }
+
+  const newNote = {
+    id: `n_${now}_${Math.random().toString(36).slice(2, 7)}`,
+    tag: noteDraft.tag,
+    text,
+    pinned: wantPin,
+    done: false,
+    gameDate: currentData?.gameDate || "",
+    location: currentData?.character?.currentLocation || currentData?.location?.name || "",
+    createdAt: now,
+    updatedAt: now
+  };
+  playerNotes.push(newNote);
+  noteDraft = { tag: noteDraft.tag, text: "", pinned: false };
+  expandedNoteId = newNote.id;
+  notifyTypingMode(false);
+  persistNotes("ui.notes.toastSaved");
+  rebuildBook(false);
+  jumpSpread(sectionIndex.notes ?? 0);
+}
+
+function cancelEditNote() {
+  editingNoteId = null;
+  noteDraft = { tag: "diary", text: "", pinned: false };
+  notifyTypingMode(false);
+  rebuildBook(true);
+}
+
+function toggleNoteExpand(noteId) {
+  syncNoteDraftFromDom();
+  expandedNoteId = (expandedNoteId === noteId) ? null : noteId;
+  rebuildBook(true);
+}
+
+function focusNoteFromPinned(noteId) {
+  syncNoteDraftFromDom();
+  noteFilter = "all";
+  expandedNoteId = noteId;
+  rebuildBook(false);
+  const filtered = getFilteredSortedNotes();
+  const idxInList = filtered.findIndex(n => n.id === noteId);
+  const baseIdx = sectionIndex.notes ?? 0;
+  if (idxInList < 5) {
+    jumpSpread(baseIdx);
+  } else {
+    const extraSpread = 1 + Math.floor((idxInList - 5) / 10);
+    jumpSpread(Math.min(spreads.length - 1, baseIdx + extraSpread));
+  }
+}
+
+function toggleNotePin(noteId) {
+  syncNoteDraftFromDom();
+  const target = playerNotes.find(n => n.id === noteId);
+  if (!target) return;
+  if (!target.pinned && getPinnedNotes().length >= NOTE_PIN_LIMIT) {
+    showNoteToast(t("ui.notes.toastPinLimit", "You can pin up to 5 notes maximum."), "warn");
+    return;
+  }
+  target.pinned = !target.pinned;
+  target.updatedAt = Date.now();
+  persistNotes(null);
+  rebuildBook(true);
+}
+
+function toggleNoteTodoDone(noteId) {
+  syncNoteDraftFromDom();
+  const target = playerNotes.find(n => n.id === noteId);
+  if (!target || target.tag !== "todo") return;
+  target.done = !target.done;
+  target.updatedAt = Date.now();
+  persistNotes(null);
+  rebuildBook(true);
+}
+
+function startEditNote(noteId) {
+  const target = playerNotes.find(n => n.id === noteId);
+  if (!target) return;
+  editingNoteId = target.id;
+  noteDraft = { tag: target.tag, text: target.text, pinned: Boolean(target.pinned) };
+  rebuildBook(false);
+  jumpSpread(sectionIndex.notes ?? 0);
+  setTimeout(() => {
+    const ta = document.getElementById("noteTextarea");
+    if (ta) {
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      scrollTextareaToCaret(ta);
+    }
+  }, 20);
+}
+
+function requestDeleteNote(noteId) {
+  syncNoteDraftFromDom();
+  if (confirmDeleteNoteId === noteId) {
+    clearTimeout(confirmDeleteTimer);
+    confirmDeleteNoteId = null;
+    playerNotes = playerNotes.filter(n => n.id !== noteId);
+    if (expandedNoteId === noteId) expandedNoteId = null;
+    if (editingNoteId === noteId) {
+      editingNoteId = null;
+      noteDraft = { tag: "diary", text: "", pinned: false };
+    }
+    persistNotes("ui.notes.toastDeleted");
+    const wasNotes = spreads[activeSpreadIdx]?.group === "notes";
+    rebuildBook(true);
+    if (wasNotes && spreads[activeSpreadIdx]?.group !== "notes") {
+      jumpSpread(sectionIndex.notes ?? 0);
+    }
+    return;
+  }
+  confirmDeleteNoteId = noteId;
+  clearTimeout(confirmDeleteTimer);
+  confirmDeleteTimer = setTimeout(() => {
+    if (confirmDeleteNoteId === noteId) {
+      confirmDeleteNoteId = null;
+      rebuildBook(true);
+    }
+  }, 3000);
+  rebuildBook(true);
+}
+
+function setNoteFilter(nextFilter, nextSort) {
+  syncNoteDraftFromDom();
+  if (nextFilter !== null) noteFilter = nextFilter;
+  if (nextSort !== null) noteSort = nextSort;
+  rebuildBook(false);
+  jumpSpread(sectionIndex.notes ?? 0);
+}
+
+function getFilteredSortedNotes() {
+  let arr = playerNotes.filter(n => noteFilter === "all" || n.tag === noteFilter);
+  arr = [...arr].sort((a, b) => noteSort === "oldest" ? (a.createdAt - b.createdAt) : (b.createdAt - a.createdAt));
+  return arr;
+}
+
+async function writeNotesToLinkedHandle() {
+  if (!notesFileHandle) return false;
+  const writable = await notesFileHandle.createWritable();
+  await writable.write(JSON.stringify(buildNotesPayloadObj(), null, 2));
+  await writable.close();
+  return true;
+}
+
+async function openNotesFileBrowser() {
+  if (typeof window.showOpenFilePicker === "function") {
+    try {
+      const [handle] = await window.showOpenFilePicker({
+        types: [{ description: "Notes JSON", accept: { "application/json": [".json"] } }]
+      });
+      if (!handle) return;
+      const file = await handle.getFile();
+      const text = await file.text();
+      const parsed = parseJsonTextSafe(text);
+      notesFileHandle = handle;
+      playerNotes = normalizeNotesList(parsed);
+      saveNotesToLocalStorage(currentData, playerNotes);
+      expandedNoteId = null;
+      editingNoteId = null;
+      rebuildBook(true);
+      showNoteToast(t("ui.notes.toastBrowserLoaded", { name: file.name, count: playerNotes.length }, "Loaded notes from {name}."), "ok");
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  const input = document.getElementById("notesFileInput");
+  if (input) input.click();
+}
+
+async function saveNotesFileBrowser() {
+  const charSlug = getNotesCharKey(currentData);
+  const fname = t("ui.notes.notesFilename", { char: charSlug }, "{char}_notes.json");
+  const jsonStr = JSON.stringify(buildNotesPayloadObj(), null, 2);
+
+  if (notesFileHandle) {
+    try {
+      await writeNotesToLinkedHandle();
+      showNoteToast(t("ui.notes.toastBrowserSaved", { name: notesFileHandle.name || fname }, "Saved notes."), "ok");
+      return;
+    } catch (e) {
+      notesFileHandle = null;
+    }
+  }
+  if (typeof window.showSaveFilePicker === "function") {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: fname,
+        types: [{ description: "Notes JSON", accept: { "application/json": [".json"] } }]
+      });
+      notesFileHandle = handle;
+      await writeNotesToLinkedHandle();
+      showNoteToast(t("ui.notes.toastBrowserSaved", { name: handle.name || fname }, "Saved notes."), "ok");
+      return;
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+    }
+  }
+  const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  downloadDataUrl(url, fname);
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  showNoteToast(t("ui.notes.toastBrowserSaved", { name: fname }, "Saved notes."), "ok");
+}
+
+function getNoteTagLabel(tag) {
+  if (tag === "todo") return t("ui.notes.tagShortTodo", "To-Do");
+  if (tag === "clue") return t("ui.notes.tagShortClue", "Clue");
+  return t("ui.notes.tagShortDiary", "Diary");
+}
+
+function buildPinnedNoteRowHtml(n) {
+  const firstLine = String(n.text || "").split("\n").map(s => s.trim()).find(Boolean) || n.text;
+  const todoBtn = n.tag === "todo"
+    ? `<button type="button" class="note-icon-btn ${n.done ? "active-done" : ""}" onclick="event.stopPropagation();toggleNoteTodoDone('${esc(n.id)}')" title="${esc(t("ui.notes.btnTodoTitle", "Toggle completed"))}">${n.done ? "☑" : "☐"}</button>`
+    : "";
+  return `
+    <div class="note-pinned-row ${n.done ? "is-done" : ""}" onclick="focusNoteFromPinned('${esc(n.id)}')" title="${esc(firstLine)}">
+      ${todoBtn}
+      <span class="note-tag-pill ${esc(n.tag)}">${esc(getNoteTagLabel(n.tag))}</span>
+      <span class="note-pinned-summary">${esc(firstLine)}</span>
+      <span class="note-pinned-date">${esc(n.gameDate || "")}</span>
+    </div>`;
+}
+
+function buildNoteCardHtml(n) {
+  const isExpanded = expandedNoteId === n.id;
+  const isConfirmDel = confirmDeleteNoteId === n.id;
+  const stampParts = [];
+  if (n.gameDate) stampParts.push(n.gameDate);
+  if (n.location) stampParts.push(n.location);
+  if (n.updatedAt && n.createdAt && (n.updatedAt - n.createdAt) > 1000) {
+    stampParts.push(t("ui.notes.editedTag", "Edited"));
+  }
+  const stampText = stampParts.join(" · ");
+
+  const todoBtn = n.tag === "todo"
+    ? `<button type="button" class="note-icon-btn ${n.done ? "active-done" : ""}" onclick="event.stopPropagation();toggleNoteTodoDone('${esc(n.id)}')" title="${esc(t("ui.notes.btnTodoTitle", "Toggle completed"))}">${n.done ? "☑" : "☐"}</button>`
+    : "";
+
+  const displayBody = isExpanded
+    ? esc(n.text)
+    : esc(String(n.text || "").replace(/\s*\n+\s*/g, " / "));
+
+  return `
+    <div class="note-card ${n.pinned ? "is-pinned" : ""} ${isExpanded ? "expanded" : ""} ${n.done ? "is-done" : ""}" onclick="toggleNoteExpand('${esc(n.id)}')">
+      <div class="note-card-head">
+        <div class="note-card-meta">
+          ${todoBtn}
+          <span class="note-tag-pill ${esc(n.tag)}">${esc(getNoteTagLabel(n.tag))}</span>
+          <span class="note-card-stamp" title="${esc(stampText)}">${esc(stampText)}</span>
+        </div>
+        <div class="note-card-actions">
+          <button type="button" class="note-icon-btn ${n.pinned ? "active-pin" : ""}" onclick="event.stopPropagation();toggleNotePin('${esc(n.id)}')" title="${esc(t("ui.notes.btnPinTitle", "Pin / Unpin"))}">📌</button>
+          <button type="button" class="note-icon-btn" onclick="event.stopPropagation();startEditNote('${esc(n.id)}')" title="${esc(t("ui.notes.btnEditTitle", "Edit note"))}">✎</button>
+          <button type="button" class="note-icon-btn danger ${isConfirmDel ? "confirm-del" : ""}" onclick="event.stopPropagation();requestDeleteNote('${esc(n.id)}')" title="${esc(t("ui.notes.btnDeleteTitle", "Delete note"))}">${isConfirmDel ? "✓?" : "✕"}</button>
+        </div>
+      </div>
+      <div class="note-card-body">${displayBody}</div>
+    </div>`;
+}
+
+/* Caret Auto-Scroll Helper (Fixes Ultralight textarea scroll not following Enter/IME) */
+function scrollTextareaToCaret(el) {
+  if (!el || el.tagName !== "TEXTAREA") return;
+  const pos = el.selectionEnd ?? el.value.length;
+  if (pos >= el.value.length) {
+    el.scrollTop = el.scrollHeight;
+    return;
+  }
+  const style = window.getComputedStyle(el);
+  const mirror = document.createElement("div");
+  mirror.style.position = "absolute";
+  mirror.style.visibility = "hidden";
+  mirror.style.whiteSpace = "pre-wrap";
+  mirror.style.wordWrap = "break-word";
+  mirror.style.boxSizing = style.boxSizing;
+  mirror.style.width = el.clientWidth + "px";
+  mirror.style.font = style.font;
+  mirror.style.fontFamily = style.fontFamily;
+  mirror.style.fontSize = style.fontSize;
+  mirror.style.lineHeight = style.lineHeight;
+  mirror.style.letterSpacing = style.letterSpacing;
+  mirror.style.paddingTop = style.paddingTop;
+  mirror.style.paddingRight = style.paddingRight;
+  mirror.style.paddingBottom = style.paddingBottom;
+  mirror.style.paddingLeft = style.paddingLeft;
+  mirror.textContent = el.value.slice(0, pos);
+  const marker = document.createElement("span");
+  marker.textContent = "\u200b";
+  mirror.appendChild(marker);
+  document.body.appendChild(mirror);
+  const caretTop = marker.offsetTop;
+  const caretHeight = marker.offsetHeight || parseFloat(style.lineHeight) || 20;
+  document.body.removeChild(mirror);
+
+  if (caretTop + caretHeight > el.scrollTop + el.clientHeight - 8) {
+    el.scrollTop = caretTop + caretHeight - el.clientHeight + 12;
+  } else if (caretTop < el.scrollTop + 4) {
+    el.scrollTop = Math.max(0, caretTop - 8);
+  }
 }
 /* ==================== [END OF PART 8 / 10] ==================== */
 /* ==================== [START OF PART 9 / 10] ==================== */
@@ -5104,6 +5998,152 @@ const portraitInner = portraitUrl
 
   list.push({ group: "location", label: t("ui.tabs.location", "Places"), left: locLeft, right: locRight });
 
+  // ---- [3.5+] Player Notes ({CharacterName}_notes.json · Left: Compose + Pinned 5 / Right: Filter + Accordion 5) ----
+  sectionIndex.notes = list.length;
+  const pinnedNotes = getPinnedNotes().slice(0, NOTE_PIN_LIMIT);
+  const filteredNotes = getFilteredSortedNotes();
+  const isEditingNote = Boolean(editingNoteId);
+  const draftLen = (noteDraft.text || "").length;
+  const imeModeTxt = imeKoreanActive
+    ? t("ui.notes.imeStatusKo", "한글")
+    : t("ui.notes.imeStatusEn", "EN");
+  const imeToggleHtml = isRealIngame
+    ? `<button type="button" id="noteImeToggleBtn" class="note-ime-btn" onmousedown="event.preventDefault()" onclick="triggerImeLangToggle()" title="${esc(t("ui.notes.imeToggleTitle", "Toggle IME"))}">${esc(t("ui.notes.imeToggleBtn", "IME"))} (${esc(imeModeTxt)})</button>`
+    : "";
+  const charSlugForNotes = getNotesCharKey(data);
+  const browserNoteToolsHtml = !isRealIngame
+    ? `
+      <button type="button" class="note-btn subtle" onclick="openNotesFileBrowser()" title="${esc(t("ui.notes.browserLoadTitle", { char: charSlugForNotes }, "Load notes"))}">${esc(t("ui.notes.browserLoadBtn", "📂 Load"))}</button>
+      <button type="button" class="note-btn subtle" onclick="saveNotesFileBrowser()" title="${esc(t("ui.notes.browserSaveTitle", { char: charSlugForNotes }, "Save notes"))}">${esc(t("ui.notes.browserSaveBtn", "💾 Save"))}</button>`
+    : "";
+
+  const toastCls = noteToastState.msg ? (noteToastState.type === "warn" ? "show-warn" : "show-ok") : "";
+  const notesFilterBarHtml = `
+    <div class="filter-bar">
+      <div class="filter-group">
+        <button type="button" class="filter-btn ${noteFilter === "all" ? "active" : ""}" onclick="setNoteFilter('all', null)">${esc(t("ui.notes.filterAll", "All"))}</button>
+        <button type="button" class="filter-btn ${noteFilter === "diary" ? "active" : ""}" onclick="setNoteFilter('diary', null)">${esc(t("ui.notes.filterDiary", "Diary"))}</button>
+        <button type="button" class="filter-btn ${noteFilter === "todo" ? "active" : ""}" onclick="setNoteFilter('todo', null)">${esc(t("ui.notes.filterTodo", "To-Do"))}</button>
+        <button type="button" class="filter-btn ${noteFilter === "clue" ? "active" : ""}" onclick="setNoteFilter('clue', null)">${esc(t("ui.notes.filterClue", "Clue"))}</button>
+      </div>
+      <div class="filter-group">
+        <button type="button" class="filter-btn sub-sort ${noteSort === "latest" ? "active" : ""}" onclick="setNoteFilter(null, 'latest')">${esc(t("ui.notes.sortLatest", "Newest"))}</button>
+        <button type="button" class="filter-btn sub-sort ${noteSort === "oldest" ? "active" : ""}" onclick="setNoteFilter(null, 'oldest')">${esc(t("ui.notes.sortOldest", "Chronological"))}</button>
+      </div>
+    </div>`;
+
+  const notesFirstLeft = `
+    <div class="page page-left">
+      <div class="page-header-row">
+        <span class="section-pill">${esc(isEditingNote ? t("ui.notes.editTitle", "Edit Note") : t("ui.notes.composeTitle", "New Note"))}</span>
+        <div class="note-compose-tools">
+          ${imeToggleHtml}
+          <span id="noteCharCounter" class="note-counter ${draftLen >= NOTE_MAX_LEN - 50 ? "near-max" : ""}">${esc(t("ui.notes.charCounter", { cur: draftLen, max: NOTE_MAX_LEN }, "{cur} / {max}"))}</span>
+        </div>
+      </div>
+
+      <div class="note-compose-box">
+        <div class="note-compose-top">
+          <div class="note-tag-group">
+            <button type="button" class="note-tag-btn t-diary ${noteDraft.tag === "diary" ? "active" : ""}" onclick="setNoteDraftTag('diary')">${esc(t("ui.notes.tagDiary", "📝 Diary"))}</button>
+            <button type="button" class="note-tag-btn t-todo ${noteDraft.tag === "todo" ? "active" : ""}" onclick="setNoteDraftTag('todo')">${esc(t("ui.notes.tagTodo", "☑ To-Do"))}</button>
+            <button type="button" class="note-tag-btn t-clue ${noteDraft.tag === "clue" ? "active" : ""}" onclick="setNoteDraftTag('clue')">${esc(t("ui.notes.tagClue", "🔍 Clue"))}</button>
+          </div>
+          <div class="note-action-btns">${browserNoteToolsHtml}</div>
+        </div>
+
+        <textarea id="noteTextarea" class="note-textarea" maxlength="${NOTE_MAX_LEN}"
+          placeholder="${esc(t("ui.notes.placeholder", "Write your note… (Max 1,000 chars)"))}"
+          onfocus="notifyTypingMode(true)"
+          onblur="notifyTypingMode(false);syncNoteDraftFromDom()"
+          oninput="onNoteTextareaInput(this)"
+          onkeydown="if((event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();saveCurrentNote();}">${esc(noteDraft.text || "")}</textarea>
+
+        <div class="note-compose-bottom">
+          <label class="note-pin-check">
+            <input type="checkbox" id="notePinCheckbox" ${noteDraft.pinned ? "checked" : ""} onchange="onNotePinCheckboxChange(this)" />
+            <span>📌 ${esc(t("ui.notes.pinCheckbox", "Pin to top"))}</span>
+          </label>
+          <div class="note-action-btns">
+            ${isEditingNote ? `<button type="button" class="note-btn subtle" onclick="cancelEditNote()">${esc(t("ui.notes.cancelBtn", "Cancel"))}</button>` : ""}
+            <button type="button" class="note-btn primary" onclick="saveCurrentNote()">${esc(isEditingNote ? t("ui.notes.updateBtn", "Update") : t("ui.notes.saveBtn", "Save"))}</button>
+          </div>
+        </div>
+
+        <div id="noteInlineToast" class="note-inline-toast ${toastCls}">${esc(noteToastState.msg || "")}</div>
+      </div>
+
+      <div class="note-pinned-panel">
+        <div class="note-pinned-head">
+          <span class="note-pinned-title">${esc(t("ui.notes.pinnedTitle", "📌 Pinned Notes · Key To-Dos"))}</span>
+          <span class="badge ${pinnedNotes.length >= NOTE_PIN_LIMIT ? "badge-crimson" : "badge-gold"}">${esc(t("ui.notes.pinnedCount", { cur: pinnedNotes.length, max: NOTE_PIN_LIMIT }, "{cur} / {max} pinned"))}</span>
+        </div>
+        <div class="note-pinned-list">
+          ${pinnedNotes.length > 0
+            ? pinnedNotes.map(buildPinnedNoteRowHtml).join("")
+            : `<div class="note-pinned-empty">${esc(t("ui.notes.pinnedEmpty", "Pin up to 5 important notes here."))}</div>`}
+        </div>
+      </div>
+      <div class="page-footer-num">— ${pageNum++} —</div>
+    </div>`;
+
+  const firstRightNotes = filteredNotes.slice(0, 5);
+  const notesFirstRight = `
+    <div class="page page-right">
+      <div class="page-header-row">
+        <span class="section-pill">${esc(t("ui.notes.listTitle", "Saved Notes"))}</span>
+        <span class="header-note">${esc(t("ui.notes.listCount", { shown: filteredNotes.length, total: playerNotes.length }, "Showing {shown} / {total}"))}</span>
+      </div>
+      ${notesFilterBarHtml}
+      <div class="note-list">
+        ${firstRightNotes.length > 0
+          ? firstRightNotes.map(buildNoteCardHtml).join("")
+          : `<div class="memo-card">${esc(t("ui.notes.emptyList", "No notes match this filter yet."))}</div>`}
+      </div>
+      <div class="page-footer-num">— ${pageNum++} —</div>
+    </div>`;
+
+  list.push({ group: "notes", label: t("ui.tabs.notes", "Notes"), left: notesFirstLeft, right: notesFirstRight });
+
+  // Additional auto-paginated spreads when notes exceed 5 (5 per page = 10 per spread)
+  const extraNotes = filteredNotes.slice(5);
+  if (extraNotes.length > 0) {
+    const extraSpreadCnt = Math.ceil(extraNotes.length / 10);
+    for (let ns = 0; ns < extraSpreadCnt; ns++) {
+      const startIdx = ns * 10;
+      const nLeftItems = extraNotes.slice(startIdx, startIdx + 5);
+      const nRightItems = extraNotes.slice(startIdx + 5, startIdx + 10);
+      const subTag = ` (${ns + 2}/${extraSpreadCnt + 1})`;
+
+      const nLeft = `
+        <div class="page page-left">
+          <div class="page-header-row">
+            <span class="section-pill">${esc(t("ui.notes.listCont", "Saved Notes (Cont.)"))}${subTag}</span>
+            <span class="header-note">${esc(t("ui.notes.listCount", { shown: filteredNotes.length, total: playerNotes.length }, "Showing {shown} / {total}"))}</span>
+          </div>
+          ${notesFilterBarHtml}
+          <div class="note-list">${nLeftItems.map(buildNoteCardHtml).join("")}</div>
+          <div class="page-footer-num">— ${pageNum++} —</div>
+        </div>`;
+
+      const nRight = `
+        <div class="page page-right">
+          <div class="page-header-row">
+            <span class="section-pill">${esc(t("ui.notes.listCont", "Saved Notes (Cont.)"))}</span>
+            <span class="header-note">${esc(t("ui.notes.listCount", { shown: filteredNotes.length, total: playerNotes.length }, "Showing {shown} / {total}"))}</span>
+          </div>
+          <div class="note-list">
+            ${nRightItems.length > 0
+              ? nRightItems.map(buildNoteCardHtml).join("")
+              : `<div class="memo-card">${esc(t("ui.notes.emptyCont", "Additional notes will continue here."))}</div>`}
+          </div>
+          <div class="page-footer-num">— ${pageNum++} —</div>
+        </div>`;
+
+      list.push({ group: "notes", label: `${t("ui.tabs.notes", "Notes")}${subTag}`, left: nLeft, right: nRight });
+    }
+  }
+
   // ---- [4+] Quest Log (4 categories × up to 4 active + Auto-Overflow Spreads) ----
   sectionIndex.adventures = list.length;
   const grandTotal = data.adventures.main.totalCompleted + data.adventures.daedric.totalCompleted +
@@ -5517,6 +6557,7 @@ function renderTabs() {
   defs.push(
     { key: "factions",     title: t("ui.tabs.factions", "Factions"),         idx: sectionIndex.factions,     count: `${getVisibleFactions(currentData).length}` },
     { key: "location",     title: t("ui.tabs.location", "Places"),           idx: sectionIndex.location,     count: null },
+    { key: "notes",        title: t("ui.tabs.notes", "Notes"),               idx: sectionIndex.notes,        count: playerNotes.length > 0 ? `${playerNotes.length}` : null },
     { key: "adventures",   title: t("ui.tabs.adventures", "Quests"),         idx: sectionIndex.adventures,   count: null },
     { key: "rumors",       title: t("ui.tabs.rumors", "Rumors"),             idx: sectionIndex.rumors,       count: rumorBadge },
     { key: "achievements", title: t("ui.tabs.achievements", "Achievements"), idx: sectionIndex.achievements, count: `${achDone}/${achs.length}` },
@@ -5559,6 +6600,8 @@ function rebuildBook(keepPage = false) {
 function goSpread(delta) {
   const next = activeSpreadIdx + delta;
   if (next >= 0 && next < spreads.length) {
+    syncNoteDraftFromDom();
+    notifyTypingMode(false);
     activeSpreadIdx = next;
     renderActiveSpread();
   }
@@ -5566,6 +6609,8 @@ function goSpread(delta) {
 
 function jumpSpread(idx) {
   if (idx >= 0 && idx < spreads.length) {
+    syncNoteDraftFromDom();
+    notifyTypingMode(false);
     activeSpreadIdx = idx;
     renderActiveSpread();
   }
@@ -6048,6 +7093,18 @@ function saveEmbeddedHtml() {
     );
   }
 
+  // Embed current window.SAJ_LOCALE so standalone HTML keeps its language even without locale.js
+  if (HAS_LOCALE && window.SAJ_LOCALE) {
+    const safeLocaleJson = JSON.stringify(window.SAJ_LOCALE).replace(/<\/script/gi, "<\\/script");
+    const inlineBlock = `<!--__INLINE_LOCALE_START__-->\n<script>\nif (!window.SAJ_LOCALE) {\nwindow.SAJ_LOCALE = ${safeLocaleJson};\n}\n</script>\n<!--__INLINE_LOCALE_END__-->`;
+    const localeMarkerRx = /<!--__INLINE_LOCALE_START__-->[\s\S]*?<!--__INLINE_LOCALE_END__-->/;
+    if (localeMarkerRx.test(htmlStr)) {
+      htmlStr = htmlStr.replace(localeMarkerRx, inlineBlock);
+    } else if (htmlStr.includes('<script src="locale.js"></script>')) {
+      htmlStr = htmlStr.replace('<script src="locale.js"></script>', `<script src="locale.js"></script>\n${inlineBlock}`);
+    }
+  }
+
   const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   downloadDataUrl(url, t("ui.defaults.embeddedHtmlFilename", "SkyrimAdventureJournal_Book.html"));
@@ -6122,13 +7179,31 @@ function applyAiOverlay(baseData, aiRaw) {
   return baseData;
 }
 
-function loadJsonText(text, sourceLabel, aiOverlayText = "") {
+function loadJsonText(text, sourceLabel, aiOverlayText = "", notesJsonText = "") {
   try {
     const parsed = parseJsonTextSafe(text);
     if (!parsed || typeof parsed !== "object") {
       throw new Error(t("ui.status.invalidJsonObj", "Not a valid JSON object."));
     }
     currentData = normalizeJournalData(parsed);
+
+    // Load per-character notes (in-game: from C++ {Character}_notes.json / browser: localStorage)
+    expandedNoteId = null;
+    editingNoteId = null;
+    confirmDeleteNoteId = null;
+    notesFileHandle = null;
+    if (typeof notesJsonText === "string" && notesJsonText.trim()) {
+      try {
+        playerNotes = normalizeNotesList(parseJsonTextSafe(notesJsonText));
+      } catch (nErr) {
+        console.warn("Notes JSON parse ignored:", nErr);
+        playerNotes = [];
+      }
+    } else if (isRealIngame) {
+      playerNotes = [];
+    } else {
+      playerNotes = loadNotesFromLocalStorage(currentData);
+    }
 
     let aiApplied = false;
     if (parsed.aiOverlay && typeof parsed.aiOverlay === "object") {
