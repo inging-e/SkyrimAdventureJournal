@@ -1,9 +1,7 @@
 name: Build SkyrimAdventureJournal Hybrid FOMOD
 
 on:
-  push:
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: windows-latest
