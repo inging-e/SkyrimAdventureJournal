@@ -65,4 +65,18 @@ namespace JournalPaths
 
     // Optional live query into SkyrimCreditCard.dll (SEH-protected; returns empty if absent)
     std::string QueryCreditCardSummaryJson();
+
+    // In-game Prisma UI IME & Enter WndProc bridge
+    enum class ImeEventKind
+    {
+        CompUpdate,
+        Result,
+        CompEnd,
+        Enter,
+        CtrlEnter
+    };
+    using ImeEventCallback = std::function<void(ImeEventKind, const std::string&)>;
+
+    void SetImeTypingMode(bool enable, ImeEventCallback callback = nullptr);
+    bool ToggleImeKoreanMode();
 }
