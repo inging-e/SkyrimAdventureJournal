@@ -2661,13 +2661,16 @@
 <!-- ==================== [END OF PART 3 / 10] ==================== -->
 <!-- ==================== [START OF PART 4 / 10] ==================== -->
 <body>
-
-<body>
-<body>
 <input type="file" id="notesFileInput" accept=".json" style="display:none" />
 
 <button class="ingame-exit-pill" id="exitPreviewBtn" onclick="exitPreviewMode()">Open Browser Tools (ESC)</button>
-...
+
+<!-- Missing locale.js Warning Banner -->
+<div class="locale-missing-banner" id="localeMissingBanner">
+  ⚠️ locale.js was not found. Place locale.js in the same folder as this HTML file to restore full text and translations.
+</div>
+
+<!-- Top Browser Toolbar -->
 <div class="top-toolbar">
   <div class="toolbar-group">
     <span class="toolbar-title" id="toolbarTitle">📖 Skyrim Adventure Journal v1.2</span>
@@ -7248,6 +7251,27 @@ document.getElementById("jsonFileInput").addEventListener("change", (e) => {
   e.target.value = "";
 });
 
+document.getElementById("notesFileInput").addEventListener("change", (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = parseJsonTextSafe(reader.result);
+      playerNotes = normalizeNotesList(parsed);
+      saveNotesToLocalStorage(currentData, playerNotes);
+      expandedNoteId = null;
+      editingNoteId = null;
+      rebuildBook(true);
+      showNoteToast(t("ui.notes.toastBrowserLoaded", { name: file.name, count: playerNotes.length }, "Loaded notes from {name}."), "ok");
+    } catch (err) {
+      showNoteToast(t("ui.status.loadError", "Failed to load JSON"), "warn");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+  e.target.value = "";
+});
+
 document.getElementById("portraitFileInput").addEventListener("change", async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
@@ -7304,37 +7328,44 @@ const sajImeState = { active: false, start: 0, compLen: 0 };
 function sajHandleImeEvent(kind, text) {
   const el = document.activeElement;
   if (!el || (el.tagName !== "TEXTAREA" && el.tagName !== "INPUT")) return;
+
+  if (kind === "ctrlEnter") {
+    sajImeState.active = false;
+    sajImeState.compLen = 0;
+    if (el.id === "noteTextarea") saveCurrentNote();
+    return;
+  }
+
   const val = el.value || "";
-  const str = String(text ?? "");
+  const maxLen = el.maxLength > 0 ? el.maxLength : NOTE_MAX_LEN;
+  let str = String(text ?? "");
 
   if (kind === "comp") {
-    if (!sajImeState.active) {
-      const s = el.selectionStart ?? val.length;
-      const e = el.selectionEnd ?? val.length;
-      el.value = val.slice(0, s) + str + val.slice(e);
-      sajImeState.active = str.length > 0;
-      sajImeState.start = s;
-      sajImeState.compLen = str.length;
-      el.setSelectionRange(s + str.length, s + str.length);
-    } else {
-      const s = sajImeState.start;
-      el.value = val.slice(0, s) + str + val.slice(s + sajImeState.compLen);
-      sajImeState.compLen = str.length;
-      if (str.length === 0) sajImeState.active = false;
-      el.setSelectionRange(s + str.length, s + str.length);
-    }
+    const s = sajImeState.active ? sajImeState.start : (el.selectionStart ?? val.length);
+    const e = sajImeState.active ? (sajImeState.start + sajImeState.compLen) : (el.selectionEnd ?? val.length);
+    const avail = Math.max(0, maxLen - (val.length - (e - s)));
+    str = str.slice(0, avail);
+    el.value = val.slice(0, s) + str + val.slice(e);
+    sajImeState.active = str.length > 0;
+    sajImeState.start = s;
+    sajImeState.compLen = str.length;
+    el.setSelectionRange(s + str.length, s + str.length);
     el.dispatchEvent(new Event("input", { bubbles: true }));
+    scrollTextareaToCaret(el);
     return;
   }
 
   if (kind === "result") {
     const s = sajImeState.active ? sajImeState.start : (el.selectionStart ?? val.length);
     const e = sajImeState.active ? (sajImeState.start + sajImeState.compLen) : (el.selectionEnd ?? val.length);
+    const avail = Math.max(0, maxLen - (val.length - (e - s)));
+    str = str.slice(0, avail);
     el.value = val.slice(0, s) + str + val.slice(e);
     sajImeState.active = false;
     sajImeState.compLen = 0;
     el.setSelectionRange(s + str.length, s + str.length);
     el.dispatchEvent(new Event("input", { bubbles: true }));
+    scrollTextareaToCaret(el);
     return;
   }
 
@@ -7346,20 +7377,22 @@ function sajHandleImeEvent(kind, text) {
       sajImeState.compLen = 0;
       el.setSelectionRange(s, s);
       el.dispatchEvent(new Event("input", { bubbles: true }));
+      scrollTextareaToCaret(el);
     }
     return;
   }
 
   if (kind === "enter") {
-    if (sajImeState.active) {
-      sajImeState.active = false;
-      sajImeState.compLen = 0;
-    }
+    sajImeState.active = false;
+    sajImeState.compLen = 0;
     const s = el.selectionStart ?? val.length;
     const e = el.selectionEnd ?? val.length;
-    el.value = val.slice(0, s) + "\n" + val.slice(e);
-    el.setSelectionRange(s + 1, s + 1);
-    el.dispatchEvent(new Event("input", { bubbles: true }));
+    if (val.length - (e - s) + 1 <= maxLen) {
+      el.value = val.slice(0, s) + "\n" + val.slice(e);
+      el.setSelectionRange(s + 1, s + 1);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      scrollTextareaToCaret(el);
+    }
   }
 }
 
@@ -7399,8 +7432,13 @@ window.addEventListener("keydown", (e) => {
 
 window.SkyrimJournalBridge = {
   setIngameMode: (flag) => setRealIngameMode(Boolean(flag)),
-  loadFromGameJson: (jsonString, aiOverlayString) => loadJsonText(jsonString, "InGame", aiOverlayString || ""),
+  loadFromGameJson: (jsonString, aiOverlayString, notesJsonString) =>
+    loadJsonText(jsonString, "InGame", aiOverlayString || "", notesJsonString || ""),
   onImeEvent: (kind, text) => sajHandleImeEvent(kind, text),
+  onImeLangChanged: (isKo) => updateImeLangUi(Boolean(isKo)),
+  onNotesSaved: (ok) => {
+    if (!ok) showNoteToast(t("ui.notes.toastSaveFailed", "Failed to save notes file."), "warn");
+  },
   nextPage: () => goSpread(1),
   prevPage: () => goSpread(-1),
   jumpToSection: (key) => {
@@ -7433,6 +7471,9 @@ if (new URLSearchParams(window.location.search).get("ingame") === "1") {
   setRealIngameMode(true);
 }
 
+if (!isRealIngame) {
+  playerNotes = loadNotesFromLocalStorage(currentData);
+}
 rebuildBook(false);
 setTimeout(loadWebFontsAsync, 60);
 </script>
