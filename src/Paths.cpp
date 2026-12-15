@@ -32,6 +32,7 @@ namespace JournalPaths
     {
         constexpr std::uintmax_t kMaxPortraitBytes = 1536ULL * 1024ULL;       // 1.5 MB cap (prevents UI hitch)
         constexpr std::uintmax_t kMaxAiJsonBytes = 512ULL * 1024ULL;          // 512 KB cap
+        constexpr std::uintmax_t kMaxNotesJsonBytes = 512ULL * 1024ULL;       // 512 KB cap
         constexpr std::uintmax_t kMaxSaveShotEncodedBytes = 512ULL * 1024ULL; // .ess JPEG output cap
         constexpr std::size_t kMaxEssScanCount = 50;                          // Max latest .ess headers to scan
 
@@ -1692,6 +1693,110 @@ namespace JournalPaths
         }
         ImmReleaseContext(g_skyrimHwnd, himc);
         return nextOpen != FALSE;
+    }
+
+    std::string LoadPlayerNotesJson(
+        const std::filesystem::path& outDir,
+        const std::string& safePlayerName,
+        bool* outTooLarge)
+    {
+        if (outTooLarge) {
+            *outTooLarge = false;
+        }
+        if (outDir.empty() || safePlayerName.empty()) {
+            return "";
+        }
+
+        std::error_code ec;
+        std::filesystem::path notesPath = outDir / Utf8ToPath(safePlayerName + "_notes.json");
+        if (!std::filesystem::exists(notesPath, ec) || !std::filesystem::is_regular_file(notesPath, ec) || ec) {
+            return "";
+        }
+
+        auto fsize = std::filesystem::file_size(notesPath, ec);
+        if (ec || fsize == 0) {
+            return "";
+        }
+        if (fsize > kMaxNotesJsonBytes) {
+            if (outTooLarge) {
+                *outTooLarge = true;
+            }
+            return "";
+        }
+
+        std::ifstream ifs(notesPath, std::ios::in | std::ios::binary);
+        if (!ifs.is_open()) {
+            return "";
+        }
+        std::string raw(static_cast<std::size_t>(fsize), '\0');
+        if (!ifs.read(raw.data(), static_cast<std::streamsize>(raw.size()))) {
+            return "";
+        }
+
+        std::string cleaned = Trim(StripUtf8Bom(std::move(raw)));
+        if (cleaned.size() < 2) {
+            return "";
+        }
+        bool validObj = (cleaned.front() == '{' && cleaned.back() == '}');
+        bool validArr = (cleaned.front() == '[' && cleaned.back() == ']');
+        if (!validObj && !validArr) {
+            return "";
+        }
+        return cleaned;
+    }
+
+    bool SavePlayerNotesJson(
+        const std::filesystem::path& outDir,
+        const std::string& safePlayerName,
+        const std::string& jsonContent)
+    {
+        if (outDir.empty() || safePlayerName.empty()) {
+            return false;
+        }
+        if (jsonContent.empty() || jsonContent.size() > kMaxNotesJsonBytes) {
+            return false;
+        }
+
+        std::string cleaned = Trim(StripUtf8Bom(jsonContent));
+        if (cleaned.size() < 2) {
+            return false;
+        }
+        bool validObj = (cleaned.front() == '{' && cleaned.back() == '}');
+        bool validArr = (cleaned.front() == '[' && cleaned.back() == ']');
+        if (!validObj && !validArr) {
+            return false;
+        }
+
+        try {
+            std::error_code ec;
+            std::filesystem::create_directories(outDir, ec);
+
+            std::filesystem::path targetPath = outDir / Utf8ToPath(safePlayerName + "_notes.json");
+            std::filesystem::path tmpPath = outDir / Utf8ToPath(safePlayerName + "_notes.json.tmp");
+
+            {
+                std::ofstream ofs(tmpPath, std::ios::out | std::ios::binary | std::ios::trunc);
+                if (!ofs.is_open()) {
+                    return false;
+                }
+                ofs.write(cleaned.data(), static_cast<std::streamsize>(cleaned.size()));
+                ofs.flush();
+                if (!ofs.good()) {
+                    return false;
+                }
+            }
+
+            if (!MoveFileExW(
+                    tmpPath.c_str(),
+                    targetPath.c_str(),
+                    MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH)) {
+                std::filesystem::remove(tmpPath, ec);
+                return false;
+            }
+            return true;
+        } catch (...) {
+            return false;
+        }
     }
 }
 // ==================== [END OF PART 4 / 4] ====================
