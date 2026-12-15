@@ -79,4 +79,14 @@ namespace JournalPaths
 
     void SetImeTypingMode(bool enable, ImeEventCallback callback = nullptr);
     bool ToggleImeKoreanMode();
+
+    // Per-character external notes JSON ({CharacterName}_notes.json)
+    std::string LoadPlayerNotesJson(
+        const std::filesystem::path& outDir,
+        const std::string& safePlayerName,
+        bool* outTooLarge = nullptr);
+    bool SavePlayerNotesJson(
+        const std::filesystem::path& outDir,
+        const std::string& safePlayerName,
+        const std::string& jsonContent);
 }
