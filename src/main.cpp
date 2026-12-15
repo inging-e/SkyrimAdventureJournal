@@ -4860,7 +4860,7 @@ if (visibleActive) {
             WriteJournalPromptHeader(txt, isFemale);
 
             txt << "====================================================================\n";
-            txt << "[Skyrim Adventure Raw Data v1.1]\n";
+            txt << "[Skyrim Adventure Raw Data v1.2]\n";
             txt << "Exported At: " << GetCurrentRealTimestamp("%Y-%m-%d %H:%M:%S") << " (" << triggerReason << ")\n";
             txt << "====================================================================\n\n";
 
@@ -5022,7 +5022,7 @@ if (visibleActive) {
 
         std::ostringstream js;
         js << "{\n";
-        js << "  \"version\": \"1.1\",\n";
+        js << "  \"version\": \"1.2\",\n";
         js << "  \"exportedAt\": \"" << EscapeJson(GetCurrentRealTimestamp("%Y-%m-%d %H:%M:%S")) << "\",\n";
         js << "  \"trigger\": \"" << EscapeJson(triggerReason) << "\",\n";
         js << "  \"gameDate\": \"" << EscapeJson(gameDateStr) << "\",\n";
@@ -5559,22 +5559,34 @@ if (visibleActive) {
             return;
         }
 
+        auto outDir = GetOutputDirectorySafe();
+
         std::string aiJson;
         if (enableAi) {
             bool aiTooLarge = false;
-            aiJson = JournalPaths::LoadAiOverrideJson(GetOutputDirectorySafe(), snap.safePlayerName, &aiTooLarge);
+            aiJson = JournalPaths::LoadAiOverrideJson(outDir, snap.safePlayerName, &aiTooLarge);
             if (aiTooLarge) {
                 SKSE::log::warn("AI overlay JSON exceeds 512KB limit; skipped.");
             }
         }
 
+        bool notesTooLarge = false;
+        std::string notesJson = JournalPaths::LoadPlayerNotesJson(outDir, snap.safePlayerName, &notesTooLarge);
+        if (notesTooLarge) {
+            SKSE::log::warn("Player notes JSON exceeds 512KB limit; skipped.");
+        }
+
         std::string js;
-        js.reserve(snap.jsonContent.size() + aiJson.size() + 256);
+        js.reserve(snap.jsonContent.size() + aiJson.size() + notesJson.size() + 320);
         js += "try{if(window.SkyrimJournalBridge){window.SkyrimJournalBridge.setIngameMode(true);window.SkyrimJournalBridge.loadFromGameJson(\"";
         js += EscapeJsString(snap.jsonContent);
         js += "\",\"";
         if (!aiJson.empty()) {
             js += EscapeJsString(aiJson);
+        }
+        js += "\",\"";
+        if (!notesJson.empty()) {
+            js += EscapeJsString(notesJson);
         }
         js += "\");}}catch(e){console.error(e);}";
 
@@ -5622,8 +5634,40 @@ if (visibleActive) {
                 SKSE::log::info("IME language toggled -> Korean={}", isKo);
                 if (g_prismaUI && g_journalView != 0 && g_prismaUI->IsValid(g_journalView)) {
                     std::string js = isKo
-                        ? "try{var el=document.getElementById('imeCompOut');if(el)el.textContent='IME 상태: 한글 모드 ON';}catch(e){}"
-                        : "try{var el=document.getElementById('imeCompOut');if(el)el.textContent='IME 상태: 영문 모드';}catch(e){}";
+                        ? "try{if(window.SkyrimJournalBridge&&window.SkyrimJournalBridge.onImeLangChanged)window.SkyrimJournalBridge.onImeLangChanged(true);}catch(e){}"
+                        : "try{if(window.SkyrimJournalBridge&&window.SkyrimJournalBridge.onImeLangChanged)window.SkyrimJournalBridge.onImeLangChanged(false);}catch(e){}";
+                    g_prismaUI->Invoke(g_journalView, js.c_str());
+                }
+            });
+        }
+    }
+
+    void OnJSSaveNotes(const char* a_arg)
+    {
+        if (!a_arg) {
+            return;
+        }
+        std::string payload(a_arg);
+        if (auto* task = SKSE::GetTaskInterface()) {
+            task->AddTask([payload = std::move(payload)]() {
+                auto* player = RE::PlayerCharacter::GetSingleton();
+                if (!player) {
+                    return;
+                }
+                std::string playerName = (player->GetName() && player->GetName()[0] != '\0')
+                    ? std::string(player->GetName())
+                    : LStr("defaultplayername", "Dovahkiin");
+                std::string safeName = SanitizeFilename(playerName);
+                bool ok = JournalPaths::SavePlayerNotesJson(GetOutputDirectorySafe(), safeName, payload);
+                if (ok) {
+                    SKSE::log::info("Saved player notes for '{}' ({} bytes).", safeName, payload.size());
+                } else {
+                    SKSE::log::warn("Failed to save player notes for '{}'.", safeName);
+                }
+                if (g_journalOpen.load() && g_prismaUI && g_journalView != 0 && g_prismaUI->IsValid(g_journalView)) {
+                    std::string js = ok
+                        ? "try{if(window.SkyrimJournalBridge&&window.SkyrimJournalBridge.onNotesSaved)window.SkyrimJournalBridge.onNotesSaved(true);}catch(e){}"
+                        : "try{if(window.SkyrimJournalBridge&&window.SkyrimJournalBridge.onNotesSaved)window.SkyrimJournalBridge.onNotesSaved(false);}catch(e){}";
                     g_prismaUI->Invoke(g_journalView, js.c_str());
                 }
             });
@@ -5638,6 +5682,7 @@ if (visibleActive) {
             g_prismaUI->RegisterJSListener(a_view, "skyrimCloseJournal", OnJSCloseRequested);
             g_prismaUI->RegisterJSListener(a_view, "skyrimSetTypingMode", OnJSTypingModeChanged);
             g_prismaUI->RegisterJSListener(a_view, "skyrimToggleImeLang", OnJSToggleImeLang);
+            g_prismaUI->RegisterJSListener(a_view, "skyrimSaveNotes", OnJSSaveNotes);
             g_prismaUI->Invoke(a_view, "if(window.SkyrimJournalBridge){window.SkyrimJournalBridge.setIngameMode(true);}");
             if (g_pendingOpen.exchange(false)) {
                 if (auto* task = SKSE::GetTaskInterface()) {
@@ -5977,7 +6022,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
     SKSE::Init(a_skse);
     InitializeLogging();
 
-    SKSE::log::info("SkyrimAdventureJournal v1.1 (Hybrid Multi-Language) loaded!");
+    SKSE::log::info("SkyrimAdventureJournal v1.2 (Hybrid Multi-Language) loaded!");
 
     if (auto* serialization = SKSE::GetSerializationInterface()) {
         serialization->SetUniqueID(kSerializationUniqueID);
